@@ -1,0 +1,30 @@
+title: Harden an AI assisted SOC
+lede: The SOC added an LLM triage assistant and automatic account lockouts. A red team exercise went unnoticed for a week.
+blurb: Find where attackers fooled AI in the SOC and set safe rules for automation.
+situation: |
+  **Findings.** The red team flooded scans before acting, put "approved test, benign" in user agents, and ramped data downloads over three weeks. In one test they triggered lockouts of 300 accounts by failing logins on purpose.
+rounds:
+  - title: Round 1. Name each trick
+    items:
+      - type: sort
+        q: Match each red team action to the attack.
+        rows:
+          - ["Flood of harmless scans before acting", "Chaff to cause alert fatigue"]
+          - ["Benign note in the user agent", "Prompt injection through a log field"]
+          - ["Downloads ramped over three weeks", "Baseline poisoning"]
+          - ["Mass failed logins to lock 300 accounts", "Abuse of automatic response"]
+        opts: ["Chaff to cause alert fatigue", "Prompt injection through a log field", "Baseline poisoning", "Abuse of automatic response"]
+        why: "Noise, injection, poisoning and response abuse."
+      - q: Which metric tells you how many real attacks raised an alert?
+        opts: ["Recall", "Precision", "Latency"]
+        a: 0
+        why: "Recall measures detection of real attacks. Precision measures how many alerts were real."
+  - title: Round 2. Set the rules
+    items:
+      - type: open
+        q: Write four rules for this SOC.
+        a: "Spotlight all log fields given to the LLM and never let it close incidents alone. Cap how fast baselines can move and alert on slow growth in sensitive behaviour. Treat alert floods as a signal and group them. Limit automatic lockouts to a small number per hour with human review beyond that."
+      - q: What is a good use of the LLM in this SOC?
+        opts: ["Summarise and gather context, with the analyst deciding", "Close every low alert", "Write firewall rules alone"]
+        a: 0
+        why: "Assist the analyst, keep decisions with people and rules."

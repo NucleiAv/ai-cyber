@@ -1,0 +1,25 @@
+tasks:
+- t: Isolation Forest anomaly detector
+  u: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html
+  kind: lab
+  access: free, runs on your machine
+  goal: Run the starter from this lesson, then poison the baseline over five rounds and record when the attack burst looks normal.
+- t: LLM triage with an injected log field
+  u: https://ollama.com/library/llama3.2
+  kind: lab
+  access: free, runs on your machine
+  goal: Test a triage prompt with a poisoned User-Agent, then apply spotlighting and compare.
+- t: Wazuh active response
+  u: https://documentation.wazuh.com/current/user-manual/capabilities/active-response/index.html
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Write two rules on which responses may run automatically and which need a person.
+- t: Read. ANTIDOTE, poisoning anomaly detectors
+  u: https://ptolemy.berkeley.edu/projects/truststc/pubs/725/IMC.2009.pdf
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Explain the chaff attack and why robust statistics help.
+tools:
+- wazuh
+- ollama
+- spotlight

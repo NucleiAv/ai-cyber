@@ -1,0 +1,19 @@
+tasks:
+- t: Read. A2A protocol specification
+  u: https://a2a-protocol.org/latest/specification/
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Find the Agent Card fields and the supported authentication schemes.
+- t: Run two A2A sample agents
+  u: https://github.com/a2aproject/a2a-samples
+  kind: lab
+  access: free, runs on your machine
+  goal: Start a remote agent and a client. Fetch the card, then test a poisoned skill description and a poisoned result against your own agents only.
+- t: Read. Prompt infection across agents
+  u: https://arxiv.org/abs/2410.07283
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Explain how the infection copies itself and the defense the authors propose.
+tools:
+- a2a
+- a2asamples

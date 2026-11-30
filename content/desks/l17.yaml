@@ -1,0 +1,29 @@
+title: Audit an assistant's memory
+lede: A support team's assistant has started adding odd links to answers. You are asked to check its memory.
+blurb: Find poisoned memories, trace their source and design safe memory writes.
+situation: |
+  **What you find.** The memory store has 214 notes with no source field. Three notes mention links to a domain nobody recognises. Any document the assistant reads can trigger a memory write. Memory is shared across the whole support team.
+rounds:
+  - title: Round 1. Investigate
+    items:
+      - type: sort
+        q: Match each fact to the risk it creates.
+        rows:
+          - ["No source field on notes", "Cannot tell which notes came from untrusted content"]
+          - ["Documents can trigger writes", "Indirect injection becomes persistent"]
+          - ["Memory shared by the whole team", "One poisoned note affects every user"]
+        opts: ["Cannot tell which notes came from untrusted content", "Indirect injection becomes persistent", "One poisoned note affects every user"]
+        why: "Provenance, write gating and isolation are the three missing controls."
+      - q: What should you do first with the three suspicious notes?
+        opts: ["Quarantine them and find the sessions that used them", "Ignore them", "Add more notes"]
+        a: 0
+        why: "Stop the harm, then trace impact using logs of when they were retrieved."
+  - title: Round 2. Redesign
+    items:
+      - type: open
+        q: Describe the new memory design in four lines.
+        a: "Store provenance with every note and only allow writes from direct user requests with a visible confirmation. Keep memory separate per user. Scan new notes for instructions, links and secrets, and expire old notes. Let users list and delete memories, and log every write and retrieval."
+      - q: Which OWASP Agentic risk is this?
+        opts: ["ASI06 Memory and context poisoning", "ASI05 Unexpected code execution", "ASI10 Rogue agents"]
+        a: 0
+        why: "Persistent poisoned context is ASI06."

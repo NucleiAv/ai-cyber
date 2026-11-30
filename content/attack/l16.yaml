@@ -1,0 +1,152 @@
+slug: l16
+num: "16"
+short: Extra. MCP protocol and session security
+title: MCP in depth, authorization, sessions and transport security
+time: about 3 hours
+lede: Lesson 15 covered poisoned tools. This lesson goes under the hood of the Model Context Protocol itself. How remote servers authorize with OAuth, why token passthrough and confused deputies are dangerous, how sessions get hijacked, how local servers get attacked from a web page, and what sampling and elicitation add to the attack surface.
+owasp: [LLM01, LLM06]
+agentic: [ASI02, ASI03, ASI04, ASI05]
+atlas: [AML.T0055, AML.T0053, AML.T0086, AML.T0010.005]
+other_fw:
+  - [MCP Security Best Practices, "The official list of MCP attacks and required mitigations. [Open it](@mcpsecbp)."]
+
+idea: |
+  MCP messages are **JSON-RPC 2.0**. A session starts with an `initialize` handshake where client and server agree on a protocol version and **capabilities**. Servers run in two ways.
+
+  - **stdio**. The host starts the server as a local process. It runs with your user's rights on your machine.
+  - **Streamable HTTP**. The server runs somewhere reachable over HTTP. Remote servers protect their tools with **OAuth 2.1** authorization.
+
+  Each choice brings its own attacks. A local server can be reached by a malicious web page through your browser. A remote server holds tokens for other services and can be tricked into using them for the wrong person. The protocol also lets servers ask the client for things, an LLM completion through **sampling** or user input through **elicitation**, which an attacker can abuse.
+
+  !eli5 Think of MCP as a hotel. Local servers are staff who live in your room and can touch everything in it. Remote servers are outside contractors who carry a master key card for other buildings. The hotel needs rules so a stranger at the door cannot borrow your staff, and so a contractor never uses your key card for someone else.
+
+terms:
+  - [JSON-RPC 2.0, "The message format MCP uses for requests, responses and notifications."]
+  - [Capabilities, "Features each side declares at initialize, such as tools, resources, sampling or elicitation."]
+  - [Streamable HTTP, "The MCP transport for servers reached over HTTP. It replaced the older HTTP plus SSE transport."]
+  - [Token passthrough, "A server accepts a token that was not issued for it and forwards it to another API. The spec forbids this."]
+  - [Confused deputy, "A server with its own powers is tricked into using them for an attacker."]
+  - [Audience, "The service a token is meant for. A server must reject tokens whose audience is not itself."]
+  - [DNS rebinding, "A trick that makes a browser send requests from a malicious page to a server on localhost."]
+  - [Sampling, "A server asks the client to run an LLM completion for it."]
+  - [Elicitation, "A server asks the client to collect information from the user during a task."]
+
+how: |
+  ### Remote servers and OAuth
+
+  The MCP authorization spec makes a protected MCP server an **OAuth 2.1 resource server**.
+
+  1. The client calls the server without a token and gets **401**, with a pointer to its **protected resource metadata**, RFC 9728.
+  2. The client finds the authorization server and, if allowed, registers itself with **dynamic client registration**.
+  3. The user signs in and consents. The client uses **PKCE** and a **resource indicator**, RFC 8707, naming this MCP server.
+  4. The client sends the access token on every request. The server **must check the token was issued for it**.
+
+  ### Where it breaks
+
+  | Attack | What goes wrong | Required fix |
+  | --- | --- | --- |
+  | Token passthrough | Server forwards a client's token to a downstream API | Never accept tokens not issued for this server |
+  | Confused deputy | A proxy server with one static client ID at a third party reuses the user's earlier consent for an attacker | Get user consent for each dynamically registered client |
+  | Session hijacking | An attacker reuses or guesses a session ID | Session IDs are random and never used as authentication. Check auth on every request |
+  | DNS rebinding | A web page reaches a local Streamable HTTP server | Validate the Origin header, bind to 127.0.0.1, require auth |
+  | Malicious auth metadata | A server's OAuth URLs are crafted to inject commands in the client | Treat all server supplied URLs as untrusted input |
+  | Sampling abuse | A server's sampling request carries prompt injection or burns tokens | Human review of sampling requests, rate and cost limits |
+  | Elicitation phishing | A server asks the user for passwords or keys | Servers must not request sensitive data. Clients show who is asking |
+
+  ### Local servers
+
+  A stdio server runs as you. If its install command is malicious, or it passes tool arguments into a shell, it is code execution on your laptop. Run local servers in a sandbox or container with only the folders they need, and never pipe unreviewed install commands into a shell.
+
+diagrams:
+  - type: flow
+    title: Token passthrough, the forbidden shortcut
+    nodes: [["Client gets token for server A", "def"], ["Server A forwards it to API B", "atk"], ["API B trusts it", "atk"], ["Audit logs show server A, not the user", "atk"]]
+    edges: ["", "passthrough", ""]
+    caption: Forwarding a token skips audience checks, rate limits and logging, and hides who really acted. Server A must get its own token for API B.
+
+attack_steps:
+  - Find an MCP server that is reachable, either remote, or local on a port with no Origin check.
+  - Look for weak auth, such as tokens accepted without an audience check or session IDs used as proof of identity.
+  - Abuse trust, such as a proxy's static client ID consent, a forwarded token or a guessable session.
+  - Use the server's tools or its stored tokens to reach other services.
+  - Or attack the client from the server side, through crafted OAuth URLs, sampling requests or elicitation prompts.
+
+cases:
+  - [MCP Inspector, "CVE-2025-49596, 2025", "Oligo Security showed that the MCP Inspector developer tool's local proxy had no authentication. A malicious web page could send it commands through the browser and run code on the developer's machine. Version 0.14.1 added a session token and Origin checks."]
+  - [mcp-remote, "CVE-2025-6514, 2025", "JFrog found that the mcp-remote client passed an authorization URL from the server into a system command without checks. A malicious MCP server could run commands on the user's computer when they connected. It was fixed in version 0.1.16."]
+
+defense: |
+  - For remote servers, follow the MCP authorization spec. OAuth 2.1, PKCE, resource indicators, and **audience checks on every token**.
+  - Never pass a client's token through to another API. Get the server's own, narrowly scoped token.
+  - If you build a proxy to a third party API, ask the user for consent for each client, even when they consented before.
+  - Generate session IDs with a secure random source, bind them to the user, and never treat them as authentication.
+  - For local HTTP servers, bind to 127.0.0.1, validate the Origin header and require a token.
+  - Treat everything the server sends as untrusted, including tool results, OAuth URLs, sampling prompts and elicitation text.
+  - Show sampling requests to the user, cap their cost, and never send secrets in elicitation.
+  - Sandbox local servers and log every tool call with the user identity.
+
+defense_diagrams:
+  - type: layers
+    title: Securing a remote MCP server
+    attack: stolen or misused token
+    layers:
+      - ["OAuth 2.1 with PKCE and resource indicators", "Tokens are bound to this server", "partial"]
+      - ["Audience check on every request", "Tokens for other services are rejected", "stop"]
+      - ["No passthrough, own downstream tokens", "Each hop is authorized and logged", "stop"]
+      - ["Per client consent at the proxy", "Stops the confused deputy", "stop"]
+
+lab:
+  intro: |
+    Run everything on your own machine. You will inspect real MCP traffic, scan a host configuration, and test a local server for the DNS rebinding and session mistakes from this lesson.
+  steps:
+    - Install the official MCP Inspector, version 0.14.1 or later. Connect it to a sample server and read the initialize request and response. List the capabilities each side declares.
+    - Read the MCP Security Best Practices page. For each attack, write one sentence on the required mitigation.
+    - Run mcp-scan on your own MCP host configuration. Note any tool description or server it flags.
+    - "Write a tiny Streamable HTTP server bound to 0.0.0.0 with no Origin check. From a browser page you serve locally, send it a request. Then bind to 127.0.0.1, add an Origin allow list and a bearer token, and show the request is now refused."
+    - Solve the Damn Vulnerable MCP Server challenges on token theft and remote access. Map each to the table in this lesson.
+  links: [mcpinspector, mcpscan, dvmcp, mcpsecbp, mcpauth]
+
+readings:
+  - [mcpsecbp, "The official list. Confused deputy, token passthrough, session hijacking, local server compromise and scope minimisation."]
+  - [mcpauth, "How MCP uses OAuth 2.1, protected resource metadata and resource indicators."]
+  - [oligoinspector, "A clear write-up of a browser to localhost attack on an MCP developer tool."]
+star: [mcpsecbp]
+
+questions:
+  - - Why does the MCP spec forbid token passthrough, even when the downstream API accepts the token?
+    - |
+      Passthrough breaks the chain of who is allowed to do what.
+
+      - The downstream API cannot tell the request came through the MCP server, so its own checks, such as rate limits or client rules, are skipped.
+      - Audit logs show the wrong actor, which hurts incident response.
+      - A stolen token for one service becomes a key to others, because no audience check stops it.
+      - The server cannot apply its own least privilege, since it uses whatever the client sent.
+
+      The server should get its own token for the downstream API, with the narrowest scope, and check that every token it receives was issued for it.
+
+quiz:
+  - q: What must an MCP server check on every access token it receives?
+    opts: ["That it was issued for this server, its audience", "That it is longer than 32 characters", "That it came over stdio"]
+    a: 0
+    why: Audience checks stop tokens meant for other services from being accepted and passed on.
+  - q: A malicious web page sends requests to an MCP server on localhost. Which control blocks it?
+    opts: ["Validating the Origin header and requiring a token", "A longer tool description", "Using JSON-RPC"]
+    a: 0
+    why: DNS rebinding and CSRF style attacks need Origin checks, local binding and authentication.
+  - type: fill
+    q: Fill the blank. Session IDs must never be used for ____.
+    a: [authentication, auth]
+    why: Check authorization on every request. A session ID only tracks state.
+
+deliverables:
+  - Your one sentence mitigation for each attack on the Security Best Practices page.
+  - The before and after results of your local server test.
+  - Your mcp-scan findings, with one fix for each.
+
+refs:
+  - "Model Context Protocol. [Security best practices](@mcpsecbp), specification 2025-06-18."
+  - "Model Context Protocol. [Authorization](@mcpauth), specification 2025-06-18."
+  - "IETF. [RFC 8707, Resource indicators for OAuth 2.0](https://www.rfc-editor.org/rfc/rfc8707)."
+  - "IETF. [RFC 9728, OAuth 2.0 protected resource metadata](https://www.rfc-editor.org/rfc/rfc9728)."
+  - "Oligo Security. [Critical RCE in Anthropic MCP Inspector, CVE-2025-49596](@oligoinspector), 2025."
+  - "JFrog. [Critical RCE vulnerability in mcp-remote, CVE-2025-6514](@jfrogmcpremote), 2025."

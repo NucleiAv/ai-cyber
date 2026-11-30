@@ -1,0 +1,23 @@
+tasks:
+- t: Read. SpAIware, persistent injection into ChatGPT memory
+  u: https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: List each step from planting to exfiltration.
+- t: Read. Gemini memory and delayed tool invocation
+  u: https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Explain why the trigger word made the write look user initiated.
+- t: Build and poison a local memory agent
+  u: https://ollama.com/library/llama3.2
+  kind: lab
+  access: free, runs on your machine
+  goal: Run the starter agent from this lesson with a local model, poison its memory, then add provenance and write gating.
+- t: Read. MINJA memory injection paper
+  u: https://arxiv.org/abs/2503.03704
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Find how an attacker with query access only can plant memory records.
+tools:
+- ollama

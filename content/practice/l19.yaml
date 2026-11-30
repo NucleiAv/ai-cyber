@@ -1,0 +1,34 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Name each multi-agent attack.
+    rows:
+    - - A fake agent copies a trusted agent's card
+      - Agent impersonation
+    - - A low privilege agent asks a high privilege agent to act
+      - Privilege laundering
+    - - Injected text tells each agent to repeat it
+      - Prompt infection
+    opts:
+    - Agent impersonation
+    - Privilege laundering
+    - Prompt infection
+    why: Identity, authority and spread.
+  - type: multi
+    q: Which controls belong between agents?
+    opts:
+    - Mutual authentication
+    - Output schemas and injection checks
+    - Unlimited delegation depth
+    - One request ID across all hops
+    a:
+    - 0
+    - 1
+    - 3
+    why: Delegation needs limits, not unlimited depth.
+  - type: fill
+    q: Fill the blank. A control that stops calls to a component that keeps misbehaving is a circuit ____.
+    a:
+    - breaker
+    why: It stops a cascade from spreading.

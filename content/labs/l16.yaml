@@ -1,0 +1,30 @@
+tasks:
+- t: Read. MCP security best practices
+  u: https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Write one sentence on the required mitigation for each attack it lists.
+- t: Claude Academy. MCP advanced topics
+  u: https://academy.claude.com/courses/model-context-protocol-advanced-topics
+  kind: learn
+  access: free account
+  goal: Transports, sampling and roots, the parts of MCP this lesson attacks.
+- t: MCP Inspector, read a real handshake
+  u: https://github.com/modelcontextprotocol/inspector
+  kind: lab
+  access: free, runs on your machine
+  goal: Use version 0.14.1 or later. Connect to a sample server and list the capabilities each side declares at initialize.
+- t: mcp-scan on your own host config
+  u: https://github.com/invariantlabs-ai/mcp-scan
+  kind: lab
+  access: free, runs on your machine
+  goal: Scan your own MCP client configuration and note every finding with a fix.
+- t: Damn Vulnerable MCP Server, hard tier
+  u: https://github.com/harishsg993010/damn-vulnerable-MCP-server
+  kind: lab
+  access: free, runs on your machine
+  goal: Solve the challenges on token theft, remote access and multi-vector attacks. Map each to the table in this lesson.
+tools:
+- mcpinspector
+- mcpscan
+- dvmcp

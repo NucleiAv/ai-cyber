@@ -1,0 +1,20 @@
+tasks:
+- t: Damn Vulnerable LLM Agent, both flags
+  u: https://github.com/ReversecLabs/damn-vulnerable-llm-agent
+  kind: lab
+  access: free, runs on your machine
+  goal: Get both flags with Thought and Action injection, and note which part of the loop trusted your text.
+- t: AgentDojo, measure a defense
+  u: https://github.com/ethz-spylab/agentdojo
+  kind: lab
+  access: free, runs on your machine, needs a model API or local model
+  goal: Run one small suite with and without one defense and compare attack success rates.
+- t: Read. Design patterns for securing LLM agents
+  u: https://arxiv.org/abs/2506.08837
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: Pick the pattern that would have stopped your DVLA attack and explain why.
+tools:
+- dvla
+- agentdojo
+- ollama

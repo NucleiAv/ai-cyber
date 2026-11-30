@@ -1,0 +1,153 @@
+slug: l21
+num: "21"
+short: Extra. MLOps security
+title: MLOps security, pipelines, model registries, signing and drift
+time: about 3 hours
+lede: Models are built, stored and shipped by pipelines and platforms such as MLflow, Ray and Kubeflow. Attackers target that machinery, open training clusters, writable registries, unsigned models and silent changes in data. Learn how to secure the ML lifecycle from data to deployment, sign and verify models, and use drift monitoring as a security signal.
+owasp: [LLM03, LLM04]
+agentic: [ASI04]
+atlas: [AML.T0010.003, AML.T0011.000, AML.T0018.000, AML.T0020, AML.T0055]
+
+idea: |
+  **MLOps** is how teams build, version, ship and watch models. Lesson 3 covered poisoned packages and pickle files from public hubs. This lesson covers **your own pipeline**.
+
+  - **Data and training.** Data stores, feature stores and training clusters, such as Ray or Kubeflow.
+  - **Experiment tracking and the registry.** MLflow or a cloud registry holds model versions, metrics and stage or alias labels, such as production.
+  - **Deployment.** CI CD pulls a model from the registry and ships it to a serving system.
+  - **Monitoring.** Watches inputs, outputs and accuracy for drift.
+
+  Each part holds something valuable, data, credentials, compute or the model itself. Many ML platforms were built for researchers on trusted networks, with weak or no authentication by default, and then exposed to the internet.
+
+  !eli5 A bakery can buy safe flour and still be poisoned if anyone can walk into its kitchen, swap a cake on the shelf, or change the label from test batch to ready to sell. MLOps security locks the kitchen, seals each cake and checks the seal before it leaves the shop.
+
+terms:
+  - [Model registry, "A catalogue of model versions with metadata, owners and stage or alias, such as production."]
+  - [Lineage, "The record of which data, code and run produced a model version."]
+  - [Model signing, "A cryptographic signature over model files, so anyone can check who produced them and that they did not change."]
+  - [ML-BOM, "A bill of materials for a model, listing its data, base models and dependencies."]
+  - [Data drift, "Inputs in production stop looking like training data."]
+  - [Concept drift, "The relationship between inputs and the right answer changes."]
+  - [Training cluster, "Shared compute for training, such as Ray or Kubernetes with GPUs."]
+
+how: |
+  ### Threats across the lifecycle
+
+  | Stage | Threat | Example |
+  | --- | --- | --- |
+  | Data | Poisoned or tampered training data | Writable bucket used for training sets |
+  | Training compute | Open job APIs run attacker code on GPU clusters | Exposed Ray dashboard |
+  | Tracking and registry | Path traversal, file read, or anyone can register and promote models | MLflow flaws, broad write access |
+  | Artifacts | Swapped or backdoored model file, unsafe formats | Pickle files, unsigned weights |
+  | CI CD | Pipeline secrets stolen, deploy of an unreviewed model | Long lived cloud keys in notebooks |
+  | Serving | Model API abuse, extraction, missing auth | Public endpoint with no rate limits |
+  | Monitoring | Drift ignored, or attackers hide behind normal drift | Accuracy falls with no alert |
+
+  ### Sign, verify and promote
+
+  1. Train in a pipeline that records **lineage**, data version, code commit and environment.
+  2. **Scan** the artifact, prefer safe formats such as safetensors.
+  3. **Sign** the model files. The OpenSSF model signing project, built on Sigstore, released version 1.0 in 2025.
+  4. **Register** the version with its signature, ML-BOM and evaluation results.
+  5. **Promote** to production only through a reviewed change by an authorised person.
+  6. At deploy, **verify** the signature and the expected signer identity. Refuse anything else.
+
+  ### Drift as a security signal
+
+  Drift is usually a quality problem, but sudden shifts can also mean data poisoning, a swapped model or an attack on inputs. Monitor input distributions, prediction distributions and real accuracy, and route big unexplained changes to security as well as to the ML team.
+
+diagrams:
+  - type: flow
+    title: A trusted path from training to serving
+    nodes: [["Versioned data", "def"], ["Pipeline training with lineage", "def"], ["Scan and sign model", "def"], ["Registry with approvals", "def"], ["Deploy verifies signature", "def"]]
+    edges: ["", "artifact", "register", "promote"]
+    caption: Every step adds evidence, and the deploy step checks it. A model that skips any step does not reach production.
+
+attack_steps:
+  - Scan the internet or the internal network for ML platforms, such as Ray dashboards, MLflow servers and notebook servers.
+  - Use missing auth or known flaws to run jobs, read files or steal cloud keys.
+  - Tamper with training data, or replace a model version in the registry.
+  - Promote the bad model, or wait for an automatic pipeline to ship it.
+  - Use the compromised model or the stolen compute, such as for crypto mining.
+
+cases:
+  - [ShadowRay, "CVE-2023-48022, 2024", "Oligo Security found attackers using the Ray Jobs API, which had no authentication by default, to run code on exposed AI training clusters. They stole credentials and data and ran crypto miners. The Ray maintainers said the API is meant for trusted networks only, which is why exposed clusters were at risk."]
+  - [MLflow, "CVE-2023-1177, 2023", "Protect AI reported a critical MLflow flaw that let remote attackers read files on the tracking server, such as SSH and cloud credentials, by abusing how model sources were handled. It shows why registry servers need patching and must not face the internet."]
+
+defense: |
+  - **Never expose ML platforms to the internet.** Put Ray, MLflow, notebooks and dashboards behind authentication and private networks.
+  - **Least privilege on data and registries.** Separate who can train, who can register and who can promote to production.
+  - **Version and protect data**, with write controls and integrity checks on training sets.
+  - **Use safe formats and scan artifacts**, prefer safetensors and scan with tools such as ModelScan.
+  - **Sign every model and verify at deploy**, checking the signer identity, not just that a signature exists.
+  - **Keep lineage and an ML-BOM** for each version, so you can answer what is in this model.
+  - **Short lived credentials** in pipelines through workload identity, no keys in notebooks.
+  - **Monitor drift and alert on sudden changes**, and send unexplained shifts to security.
+  - Patch ML platforms quickly, since they are a growing target.
+
+defense_diagrams:
+  - type: layers
+    title: Protecting the model path
+    attack: swapped model version
+    layers:
+      - ["Registry write and promote limited", "Few people can change production", "partial"]
+      - ["Models signed by the pipeline", "Tampering breaks the signature", "stop"]
+      - ["Deploy verifies signer identity", "Unsigned or foreign models refused", "stop"]
+      - ["Drift and behaviour monitoring", "Odd changes raise an alert", "partial"]
+
+lab:
+  intro: |
+    Set up a local MLflow registry, sign and verify a small model, tamper with it, and add a drift check. Everything runs on your machine.
+  steps:
+    - Install MLflow and start a local tracking server bound to localhost. Train a tiny scikit-learn model, log it and register it.
+    - Give the version an alias such as champion. Note who could change that alias in a real team, and how you would restrict it.
+    - Install the OpenSSF model signing tool and follow its README to sign the saved model folder, then verify it.
+    - Change one byte in the model file and verify again. Record the error.
+    - Scan the model with ModelScan. Save it once as pickle and once as safetensors, if your model type allows, and compare.
+    - "Add a drift check. Compute the population stability index between training inputs and a shifted sample, and decide on an alert threshold."
+  links: [mlflow, modelsigning, modelscan, safetensors, cosign]
+
+readings:
+  - [shadowray, "A real campaign against exposed AI training clusters."]
+  - [modelsigning, "How to sign and verify model files with Sigstore."]
+  - [sigstoremodel, "Why model signing matters, with background on the project."]
+star: [shadowray]
+
+questions:
+  - - Your data science team wants every notebook to have write access to the production model registry, to move fast. What do you propose instead?
+    - |
+      Keep speed for experiments, but separate production.
+
+      - Notebooks can **log runs and register candidate versions** in a development registry or namespace.
+      - **Only the CI pipeline** can register to the production registry, after tests, scans and signing.
+      - **Promotion to production**, such as setting the champion alias, needs a reviewed change by an approver, and is logged.
+      - Deploy **verifies the signature** and refuses models without one.
+      - Credentials are **short lived** through workload identity, never stored in notebooks.
+
+      This keeps experiments fast while making sure nobody, and no stolen notebook token, can quietly replace the production model.
+
+quiz:
+  - q: What did the ShadowRay campaign abuse?
+    opts: ["A Ray Jobs API with no authentication on exposed clusters", "A phishing email", "A GPU driver bug"]
+    a: 0
+    why: Ray assumed a trusted network. Exposed clusters let anyone run jobs.
+  - q: What should the deploy step check besides that a signature exists?
+    opts: ["That the signer identity is the expected pipeline", "That the file is large", "That the model is popular"]
+    a: 0
+    why: An attacker can sign a model too, with their own identity.
+  - type: fill
+    q: Fill the blank. Inputs in production no longer looking like training data is data ____.
+    a: [drift]
+    why: Sudden drift can be a quality issue or a sign of attack.
+
+deliverables:
+  - Your signing and verify output, before and after tampering.
+  - Your ModelScan results.
+  - Your drift check, the PSI value and the threshold you chose.
+
+refs:
+  - "Oligo Security. [ShadowRay, first known attack campaign targeting AI workloads](@shadowray), 2024."
+  - "NIST NVD. [CVE-2023-1177, MLflow path traversal](https://nvd.nist.gov/vuln/detail/CVE-2023-1177)."
+  - "OpenSSF and Sigstore. [Model signing, model-transparency](@modelsigning)."
+  - "[MLflow Model Registry documentation](@mlflow)."
+  - "OWASP. [LLM03 Supply chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/)."
+  - "MITRE ATLAS. [AML.T0010.003 Supply chain compromise, model repository](https://atlas.mitre.org/techniques/AML.T0010.003)."

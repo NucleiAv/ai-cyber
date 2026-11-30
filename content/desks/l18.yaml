@@ -1,0 +1,29 @@
+title: Choose a safer agent pattern
+lede: An email assistant reads incoming mail and can reply, forward and file messages. A red team got it to forward the CEO's inbox. Pick a better design.
+blurb: Match agent patterns to their weak spots and choose designs that resist injection.
+situation: |
+  **Today.** A free text ReAct loop reads each email, thinks, and picks actions. A model router decides if a request is admin. Approvals show a one line summary written by the model.
+rounds:
+  - title: Round 1. Weak spots
+    items:
+      - type: sort
+        q: Match each part to how it was abused.
+        rows:
+          - ["Free text ReAct loop", "Fake Thought and Action lines in an email"]
+          - ["Model router", "Email claims to be an admin request"]
+          - ["Model written approval summary", "Summary hides the real recipient"]
+        opts: ["Fake Thought and Action lines in an email", "Email claims to be an admin request", "Summary hides the real recipient"]
+        why: "Each part let untrusted email text make a decision."
+      - q: Which pattern stops email content from adding new actions?
+        opts: ["Plan then execute, with the plan fixed from the user's request", "Reflection", "A longer system prompt"]
+        a: 0
+        why: "The email is read only after the steps are fixed."
+  - title: Round 2. Redesign
+    items:
+      - type: open
+        q: Describe a safer design for the email assistant in four lines.
+        a: "Use structured tool calls and a dual LLM, where a quarantined model reads emails and returns only labelled summaries. Route admin actions in code based on identity. Fix the plan from the user's request before reading mail. Approvals show the exact recipients and attachments, and forwarding outside the company needs a person."
+      - q: What is a cost of these safer patterns?
+        opts: ["Less flexibility, some tasks need more user steps", "They are never secure", "They need no testing"]
+        a: 0
+        why: "They trade flexibility for a real boundary."

@@ -1,0 +1,38 @@
+- title: A swapped model, stopped by signing
+  stats: [Model version, Signature, Deployed]
+  nodes:
+    pipe: {label: Training pipeline, x: 0, y: 1, kind: def}
+    reg: {label: Model registry, x: 2, y: 1, kind: raised, tag: champion alias}
+    atk: {label: Stolen notebook token, x: 2, y: 3, kind: atk}
+    deploy: {label: Deploy step, x: 4, y: 1, kind: def, tag: verifies signer}
+    serve: {label: Serving, x: 6, y: 1, kind: box}
+  links: [[pipe, reg], [atk, reg], [reg, deploy], [deploy, serve]]
+  steps:
+    - title: A clean release
+      text: The pipeline trains fraud model v12, scans it, signs it with its workload identity and registers it.
+      on: [pipe, reg]
+      flow: [[pipe, reg, def]]
+      stats: [v12, Pipeline, "No"]
+    - title: Verified and shipped
+      text: Deploy checks the signature and that the signer is the pipeline, then ships v12.
+      on: [reg, deploy, serve]
+      flow: [[reg, deploy, ink], [deploy, serve, def]]
+      mark: {serve: ok}
+      stats: [v12, Pipeline, v12]
+    - title: An attacker swaps the model
+      text: With a stolen notebook token that can write to the registry, the attacker uploads v13 with a backdoor and points champion at it.
+      on: [atk, reg]
+      flow: [[atk, reg, atk]]
+      mark: {reg: warn}
+      stats: [v13, None, v12]
+    - title: Deploy refuses it
+      text: v13 has no signature from the pipeline identity. Deploy fails and alerts security.
+      on: [reg, deploy]
+      flow: [[reg, deploy, atk]]
+      mark: {deploy: ok}
+      stats: [v13, None, v12 still]
+    - title: Close the hole
+      text: Notebook tokens lose registry write access. Only the pipeline can register to production, and promotion needs approval.
+      on: [pipe, reg, atk]
+      mark: {atk: bad, reg: ok}
+      stats: [v12, Pipeline, v12]

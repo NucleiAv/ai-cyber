@@ -126,6 +126,11 @@ def md(text):
             out.append("<ol>" + "".join(f"<li>{inline(re.sub(r'^\s*\d+\. ', '', l))}</li>" for l in lines) + "</ol>")
         elif first.startswith("### "):
             out.append(f"<h3>{inline(first[4:])}</h3>" + (f"<p>{inline(' '.join(lines[1:]))}</p>" if lines[1:] else ""))
+        elif len(lines) >= 2 and all(l.strip().startswith("|") for l in lines) and re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[1]):
+            cells = lambda l: [c.strip() for c in l.strip().strip("|").split("|")]
+            head = "".join(f"<th>{inline(c)}</th>" for c in cells(lines[0]))
+            body = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in cells(l)) + "</tr>" for l in lines[2:])
+            out.append(f'<div class="table-wrap"><table class="table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>')
         elif first.startswith("```"):
             code = "\n".join(lines[1:-1] if lines[-1].startswith("```") else lines[1:])
             out.append(f'<pre class="code"><code>{E(code)}</code></pre>')
@@ -351,18 +356,18 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261127a">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261130a">
 </head>
 <body data-root="../" data-track="{track}">
 <a class="skip" href="#main">Skip to content</a>
 <header id="top"></header>
 """
 TAIL = """<footer id="foot"></footer>
-<script src="../assets/js/tracks.js?v=20261127a"></script>
-<script src="../assets/js/data.js?v=20261127a"></script>
-<script src="../assets/js/site.js?v=20261127a"></script>
-<script src="../assets/js/learn.js?v=20261127a"></script>
-<script src="../assets/js/scene.js?v=20261127a"></script>
+<script src="../assets/js/tracks.js?v=20261130a"></script>
+<script src="../assets/js/data.js?v=20261130a"></script>
+<script src="../assets/js/site.js?v=20261130a"></script>
+<script src="../assets/js/learn.js?v=20261130a"></script>
+<script src="../assets/js/scene.js?v=20261130a"></script>
 </body>
 </html>
 """
@@ -773,9 +778,9 @@ def build_defend():
 
 if __name__ == "__main__":
     a = build_lessons(track="attack", label="Attack track", crumb="Attack", kind="atk", eyebrow="Lesson",
-                      ov_title="LLM security, lesson by lesson", ov_eyebrow="LLM security, VAPT · 14 lessons and 1 extra",
+                      ov_title="LLM security, lesson by lesson", ov_eyebrow="LLM security, VAPT · 14 lessons and 7 extras",
                       ov_lede="Each lesson takes one risk from the OWASP LLM Top 10. You read a plain explanation, watch the attack step by step, learn the defenses, map it to OWASP and MITRE ATLAS, do the lab, practice on a scenario desk and check yourself. Everything is on the page.",
-                      ov_desc="Fifteen lessons on the OWASP LLM Top 10 and MCP with animated diagrams, labs, practice desks and framework maps.", page_suffix="Attack lesson")
+                      ov_desc="Twenty one lessons on the OWASP LLM Top 10, MCP, agent memory, agentic patterns, multi-agent systems, AI in the SOC and MLOps, with animated diagrams, labs, practice desks and framework maps.", page_suffix="Attack lesson")
     if os.path.isdir("content/frameworks"):
         build_lessons(track="frameworks", label="Frameworks", crumb="Frameworks", kind="pen", eyebrow="Framework",
                       ov_title="The frameworks behind AI security", ov_eyebrow="ATLAS · ATT&CK · D3FEND · STRIDE · OWASP · ARTEX",

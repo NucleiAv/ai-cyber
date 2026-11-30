@@ -1,0 +1,34 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Match each memory type to its example.
+    rows:
+    - - The user prefers short answers
+      - Semantic memory
+    - - Last week the agent booked a flight to Pune
+      - Episodic memory
+    - - To file an expense, attach the receipt first
+      - Procedural memory
+    opts:
+    - Semantic memory
+    - Episodic memory
+    - Procedural memory
+    why: Facts, events and how to do tasks.
+  - type: multi
+    q: Which controls reduce memory poisoning?
+    opts:
+    - Provenance on every note
+    - Writes only from direct user requests
+    - Memory shared across all tenants
+    - User visible list and delete
+    a:
+    - 0
+    - 1
+    - 3
+    why: Shared memory spreads poison. The others limit or reveal it.
+  - type: fill
+    q: Fill the blank. An injected instruction that waits for a normal user word before acting is a delayed tool ____.
+    a:
+    - invocation
+    why: It makes a malicious write look user initiated.

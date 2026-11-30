@@ -1,0 +1,26 @@
+tasks:
+- t: MLflow, register and alias a model
+  u: https://mlflow.org/docs/latest/ml/getting-started/
+  kind: lab
+  access: free, runs on your machine
+  goal: Start a local tracking server on localhost, log a small model, register it and set a champion alias.
+- t: Sign and verify with OpenSSF model signing
+  u: https://github.com/sigstore/model-transparency
+  kind: lab
+  access: free, runs on your machine
+  goal: Follow the README to sign the saved model, verify it, change one byte and verify again.
+- t: Scan the model with ModelScan
+  u: https://github.com/protectai/modelscan
+  kind: lab
+  access: free, runs on your machine
+  goal: Compare a pickle file and a safetensors file of the same model.
+- t: Read. ShadowRay
+  u: https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild
+  kind: read
+  access: free, in the browser, no sign-in
+  goal: List what the attackers took from exposed clusters and the control that would have stopped each.
+tools:
+- mlflow
+- modelsigning
+- modelscan
+- safetensors

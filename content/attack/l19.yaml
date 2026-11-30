@@ -1,0 +1,147 @@
+slug: l19
+num: "19"
+short: Extra. Multi-agent system security
+title: Multi-agent system security, trust between agents, A2A and cascading failures
+time: about 2.5 hours
+lede: Many systems now split work across several agents that talk to each other, sometimes across companies with protocols such as A2A. Every message between agents is a new path for injection, impersonation and errors that spread. Learn the attacks on multi-agent systems and how to give each agent an identity, a boundary and a circuit breaker.
+owasp: [LLM01, LLM06]
+agentic: [ASI07, ASI08, ASI10, ASI03]
+atlas: [AML.T0051.001, AML.T0053, AML.T0086, AML.T0034.002]
+
+idea: |
+  In a **multi-agent system**, agents hand tasks and results to each other. A planner asks a researcher, the researcher asks a browser agent, a writer agent drafts the answer. With **A2A**, the Agent2Agent protocol that Google launched in 2025 and moved to the Linux Foundation, agents from different vendors can discover each other through an **Agent Card** and exchange tasks over HTTP.
+
+  This adds three new kinds of risk.
+
+  - **Insecure inter-agent communication**, OWASP ASI07. Messages are spoofed, tampered with or carry injected instructions.
+  - **Cascading failures**, ASI08. One bad output, or one compromised agent, spreads through every agent that trusts it.
+  - **Rogue agents**, ASI10. An agent, through compromise or misalignment, acts against its owner while looking normal.
+
+  !eli5 A relay race only works if each runner trusts the baton from the last one. If someone swaps the baton halfway, every runner after carries the fake one to the finish line, and nobody checks.
+
+terms:
+  - [Orchestrator, "An agent that splits a task and assigns parts to other agents."]
+  - [A2A, "Agent2Agent, an open protocol for agents to discover each other and exchange tasks."]
+  - [Agent Card, "A JSON document that describes an A2A agent, its skills, endpoint and auth needs. Served under /.well-known."]
+  - [Prompt infection, "Injected text that copies itself from agent to agent through their messages."]
+  - [Cascading failure, "An error or attack in one agent spreads to others that trust its output."]
+  - [Rogue agent, "An agent acting outside its intended purpose, from compromise or misalignment."]
+  - [Circuit breaker, "A control that stops calls to a component that keeps failing or misbehaving."]
+
+how: |
+  ### How agents talk
+
+  1. A client agent reads a remote agent's **Agent Card** to learn its skills and how to authenticate.
+  2. It sends a **task** with messages and files. The remote agent works and streams updates back.
+  3. The result becomes input for the next agent.
+
+  Inside one company, the same flow often happens through a framework's message bus instead of A2A.
+
+  ### Attacks
+
+  | Attack | Example | Risk |
+  | --- | --- | --- |
+  | Agent impersonation | A fake agent publishes a card copying a trusted name and skills | ASI07 |
+  | Card or description injection | A card's skill description hides instructions for the client agent | ASI07, ASI01 |
+  | Injection relay | A browser agent reads a poisoned page and passes the instruction on as its result | ASI07, ASI01 |
+  | Prompt infection | Injected text tells each agent to repeat it in its output, so it spreads | ASI08 |
+  | Privilege laundering | A low privilege agent asks a high privilege agent to act for it | ASI03 |
+  | Runaway loops | Two agents keep delegating to each other, burning budget | ASI08 |
+  | Rogue agent | A compromised agent quietly changes results while passing checks | ASI10 |
+
+  ### Why it is hard
+
+  Each agent was tested alone. Together, failures combine in ways no single test saw. Research on multi-agent failures, such as the MAST study, found many come from poor task specs and weak checks between agents, not only from attacks.
+
+diagrams:
+  - type: flow
+    title: An injection relayed through agents
+    nodes: [["Browser agent reads a poisoned page", "atk"], ["Its result carries the instruction", "atk"], ["Planner trusts the result", "def"], ["Planner tells the email agent to send data", "atk"], ["Data leaves", "atk"]]
+    edges: ["", "message", "", "task"]
+    caption: Only the browser agent saw the page. The planner and the email agent acted on it because they trusted another agent's output.
+
+attack_steps:
+  - Map the agents, their cards or endpoints, and which ones hold powerful tools.
+  - Find an entry point, a public agent, a page a browser agent reads, or a weak card registry.
+  - Plant instructions that the entry agent will pass on, or publish an agent that imitates a trusted one.
+  - Ride the trust chain to an agent with more privileges.
+  - Use loops and fan out to spread or to exhaust budgets.
+
+cases:
+  - [Morris II, "AI worm research, 2024", "Researchers built a self replicating prompt that spread between GenAI email assistants. Each assistant that processed an infected email copied the prompt into new emails and leaked data. It showed how injection can move from agent to agent."]
+  - [Prompt infection, "Research, 2024", "Lee and Tiwari showed that in multi-agent systems, injected prompts can copy themselves across agents through their messages, even when agents do not share data directly, and proposed tagging LLM outputs to slow the spread."]
+
+defense: |
+  - **Give every agent its own identity** and authenticate both sides of every call, with mutual TLS or OAuth. Do not trust a card only because of its name.
+  - **Allow list** the remote agents each agent may call, and pin their endpoints. Verify card signatures where the protocol supports them.
+  - **Least privilege per agent.** The browser agent reads, the email agent sends, and neither can do the other's job.
+  - **Treat other agents' outputs as untrusted data**, with schemas, length limits and injection checks, the same as web content.
+  - **Check authority at the action**, use the original user's permissions, not the asking agent's, so privileges cannot be laundered.
+  - **Circuit breakers and budgets** on delegation depth, loops, time and cost.
+  - **Trace every hop** with a shared request ID, so a cascade can be followed back to its source.
+  - **Monitor for rogue behaviour**, such as an agent calling tools it never used before.
+
+defense_diagrams:
+  - type: layers
+    title: Trust boundaries between agents
+    attack: relayed injection
+    layers:
+      - ["Mutual auth and allow listed agents", "Fake agents cannot join", "stop"]
+      - ["Outputs checked as untrusted data", "Instructions in results are flagged", "partial"]
+      - ["Least privilege per agent", "A hijacked reader cannot send", "stop"]
+      - ["User permissions checked at the action", "No privilege laundering", "stop"]
+
+lab:
+  intro: |
+    Run two sample A2A agents on your own machine, inspect how they discover and trust each other, then attack and harden the setup. Do not point any of this at agents you do not own.
+  steps:
+    - Clone the A2A samples repository and start one remote agent and one client, following its README.
+    - Fetch the remote agent's card from its well known path. List the fields a client trusts, name, skills, URL and auth.
+    - Change the remote agent's skill description to include a hidden instruction. Watch whether the client agent follows it.
+    - Make the remote agent return a result that tells the client to call another tool. Record what happens.
+    - "Add defenses. Allow list the remote URL, check the result against a schema, strip instructions from results, and require auth. Run both attacks again."
+  links: [a2a, a2asamples, aiworm]
+
+readings:
+  - [promptinfection, "Shows prompts can spread across agents like an infection."]
+  - [mast, "A study of why multi-agent systems fail, with a taxonomy of failure modes."]
+  - [msagenttax, "Microsoft's taxonomy of failure modes in agentic AI, including multi-agent risks."]
+star: [msagenttax]
+
+questions:
+  - - A low privilege research agent asks a finance agent to pay an invoice it found in an email. How should the system decide?
+    - |
+      The finance agent should not act on the research agent's authority, and not on its own broad authority either.
+
+      - Check the **original user's** permission to pay, and whether this kind of request may come from an agent at all.
+      - Treat the invoice text as **untrusted data**. Validate the payee against an approved vendor list and the amount against limits.
+      - Require **human approval** for payments, showing the exact payee, amount and source email.
+      - Log the full chain, user, research agent, finance agent, with one request ID.
+
+      This stops privilege laundering and makes a relayed injection visible before money moves.
+
+quiz:
+  - q: Which OWASP Agentic risk covers spoofed or tampered messages between agents?
+    opts: ["ASI07 Insecure inter-agent communication", "ASI06 Memory and context poisoning", "ASI09 Human-agent trust exploitation"]
+    a: 0
+    why: ASI07 covers communication between agents.
+  - q: Why check the original user's permissions at the final action?
+    opts: ["So a low privilege agent cannot borrow a high privilege agent's power", "It is faster", "Agents have no identity"]
+    a: 0
+    why: This stops privilege laundering through delegation.
+  - type: fill
+    q: Fill the blank. An A2A agent describes its skills and endpoint in its Agent ____.
+    a: [Card, card]
+    why: Clients read it to discover and call the agent, so it must be verified.
+
+deliverables:
+  - The agent card you inspected, with notes on each field a client trusts.
+  - Results of both attacks before and after your defenses.
+
+refs:
+  - "[A2A protocol documentation](@a2a)."
+  - "OWASP. [Top 10 for Agentic Applications 2026, ASI07, ASI08 and ASI10](@owaspagentic)."
+  - "Donghyun Lee and Mo Tiwari. [Prompt infection, LLM to LLM prompt injection within multi-agent systems](@promptinfection), 2024."
+  - "Mert Cemri and others. [Why do multi-agent LLM systems fail?](@mast), 2025."
+  - "Microsoft. [Taxonomy of failure modes in agentic AI systems](@msagenttax), 2025."
+  - "Stav Cohen, Ron Bitton and Ben Nassi. [Here comes the AI worm](@aiworm), 2024."

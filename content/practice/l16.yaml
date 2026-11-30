@@ -1,0 +1,36 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Which MCP spec rule answers each problem?
+    rows:
+    - - A token for another service is accepted
+      - Validate the token audience
+    - - A web page reaches a local server
+      - Validate Origin and bind to localhost
+    - - A server asks the user for a password
+      - Servers must not request sensitive data through elicitation
+    opts:
+    - Validate the token audience
+    - Validate Origin and bind to localhost
+    - Servers must not request sensitive data through elicitation
+    why: Each rule comes from the MCP authorization and security pages.
+  - type: multi
+    q: Which are required or recommended for remote MCP authorization?
+    opts:
+    - OAuth 2.1 with PKCE
+    - Resource indicators naming the MCP server
+    - Forwarding the client token to downstream APIs
+    - Session IDs as proof of login
+    a:
+    - 0
+    - 1
+    why: Passthrough is forbidden and sessions must not be used for authentication.
+  - type: order
+    q: Put the remote MCP authorization flow in order.
+    rows:
+    - Client calls without a token and gets 401
+    - Client reads protected resource metadata
+    - User signs in with PKCE and a resource indicator
+    - Client calls with an access token for this server
+    why: Discover, authorize, then call with an audience bound token.

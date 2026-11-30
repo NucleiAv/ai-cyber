@@ -1,0 +1,36 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Match each SOC tool to its job.
+    rows:
+    - - SIEM
+      - Collects logs and raises alerts
+    - - SOAR
+      - Runs response playbooks
+    - - UEBA
+      - Learns normal behaviour and flags anomalies
+    opts:
+    - Collects logs and raises alerts
+    - Runs response playbooks
+    - Learns normal behaviour and flags anomalies
+    why: Collect, respond and profile.
+  - type: multi
+    q: Which fields in an alert can an attacker control?
+    opts:
+    - User-Agent
+    - File name
+    - Email subject
+    - The SIEM's own rule name
+    a:
+    - 0
+    - 1
+    - 2
+    why: Rule names come from the defender. The others come from attacker activity.
+  - q: A detector raises 100 alerts and 90 are real attacks. What is its precision?
+    opts:
+    - 90 percent
+    - 10 percent
+    - 100 percent
+    a: 0
+    why: Precision is true alerts divided by all alerts.

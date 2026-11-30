@@ -1,0 +1,30 @@
+title: Review a remote MCP server design
+lede: A startup is launching a remote MCP server that lets assistants read and write calendars. Review its design before launch.
+blurb: Spot authorization, session and transport mistakes in an MCP server design.
+situation: |
+  **The design.** The server accepts any bearer token and forwards it to the calendar API. It uses one static OAuth client ID at the calendar provider for all users. Session IDs are sequential numbers and the server treats a known session ID as logged in. A local helper runs on port 7000 on all interfaces with no auth.
+rounds:
+  - title: Round 1. Name the flaw
+    items:
+      - type: sort
+        q: Match each design choice to its flaw.
+        rows:
+          - ["Forwards any bearer token to the calendar API", "Token passthrough"]
+          - ["One static client ID reuses earlier user consent", "Confused deputy"]
+          - ["Sequential session IDs treated as login", "Session hijacking"]
+          - ["Local helper on all interfaces, no auth", "DNS rebinding and local attack"]
+        opts: ["Token passthrough", "Confused deputy", "Session hijacking", "DNS rebinding and local attack"]
+        why: "Each matches an entry in the MCP Security Best Practices."
+      - q: Which check would have rejected tokens meant for other services?
+        opts: ["An audience check on every token", "A longer token", "HTTPS only"]
+        a: 0
+        why: "Audience binding, with resource indicators, makes a token valid only for the server it was issued for."
+  - title: Round 2. Fix the design
+    items:
+      - type: open
+        q: Write four fixes, one per flaw.
+        a: "Validate the audience on every token and get the server's own scoped token for the calendar API instead of passthrough. Ask for user consent for each dynamically registered client at the proxy. Use random session IDs bound to the user and check authorization on every request. Bind the helper to 127.0.0.1, validate Origin and require a token."
+      - q: Which risk remains even after these fixes and needs monitoring?
+        opts: ["Prompt injection through calendar event text read by the assistant", "None", "Slow DNS"]
+        a: 0
+        why: "Event titles and notes are attacker controlled data. Treat them as untrusted and log tool calls."

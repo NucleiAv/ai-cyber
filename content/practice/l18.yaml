@@ -1,0 +1,36 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Match each safer pattern to its idea.
+    rows:
+    - - Action selector
+      - Pick from fixed actions, never see tool results
+    - - Dual LLM
+      - A quarantined model reads data and cannot act
+    - - Context minimisation
+      - Remove unneeded text before later steps
+    opts:
+    - Pick from fixed actions, never see tool results
+    - A quarantined model reads data and cannot act
+    - Remove unneeded text before later steps
+    why: These are three of the six patterns in the 2025 paper.
+  - type: multi
+    q: Which make a human approval step stronger?
+    opts:
+    - Show exact action and arguments
+    - Rate limit approval prompts
+    - Let the model write a friendly summary only
+    - Highlight risky fields such as external recipients
+    a:
+    - 0
+    - 1
+    - 3
+    why: Summaries can hide the real action. Show the real thing and keep prompts rare.
+  - q: An injected text makes the agent loop forever between two tools. Which control stops the damage?
+    opts:
+    - Step, time and cost budgets with a hard stop
+    - A bigger model
+    - More tools
+    a: 0
+    why: Budgets cap runaway loops, ASI08 and LLM10.

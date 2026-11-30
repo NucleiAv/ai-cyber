@@ -1,0 +1,34 @@
+rounds:
+- title: Find it, name it, fix it
+  items:
+  - type: sort
+    q: Match each MLOps asset to its main control.
+    rows:
+    - - Training cluster
+      - Authentication and a private network
+    - - Model registry
+      - Limited write and approved promotion
+    - - Model file
+      - Signing and verification at deploy
+    opts:
+    - Authentication and a private network
+    - Limited write and approved promotion
+    - Signing and verification at deploy
+    why: Compute, registry and artifact.
+  - type: multi
+    q: Which help you answer what is in this model, and where it came from?
+    opts:
+    - Lineage
+    - An ML-BOM
+    - A signature
+    - A bigger GPU
+    a:
+    - 0
+    - 1
+    - 2
+    why: Lineage and ML-BOMs describe contents. A signature proves origin and integrity.
+  - type: fill
+    q: Fill the blank. The relationship between inputs and the right answer changing is ____ drift.
+    a:
+    - concept
+    why: Data drift is inputs changing. Concept drift is meaning changing.

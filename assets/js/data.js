@@ -181,6 +181,28 @@ window.LINKS = {
   booksotir:     { t: "Adversarial AI Attacks, Mitigations, and Defense Strategies (John Sotiropoulos)", u: "https://www.packtpub.com/en-us/product/adversarial-ai-attacks-mitigations-and-defense-strategies-9781835087985", type: "book", topic: ["poisoning", "supply"] },
   booksticker:   { t: "Not with a Bug, But with a Sticker (Siva Kumar and Anderson)", u: "https://www.wiley.com/en-us/Not+with+a+Bug%2C+But+with+a+Sticker%3A+Attacks+on+Machine+Learning+Systems+and+What+To+Do+About+Them-p-9781119883982", type: "book", topic: ["basics"] },
 
+  /* Added for lessons 16 to 21 */
+  mcpsecbp:      { t: "Model Context Protocol. Security best practices", u: "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices", type: "standard", topic: ["mcp", "defense"] },
+  mcpauth:       { t: "Model Context Protocol. Authorization", u: "https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization", type: "standard", topic: ["mcp"] },
+  mcpinspector:  { t: "MCP Inspector", u: "https://github.com/modelcontextprotocol/inspector", type: "tool", topic: ["mcp"], note: "Use version 0.14.1 or later. Older versions had CVE-2025-49596." },
+  mcpscan:       { t: "mcp-scan (Invariant Labs)", u: "https://github.com/invariantlabs-ai/mcp-scan", type: "tool", topic: ["mcp", "defense"], note: "Scans MCP host configs for poisoned tools and changes." },
+  oligoinspector:{ t: "Oligo. Critical RCE in Anthropic MCP Inspector, CVE-2025-49596", u: "https://www.oligo.security/blog/critical-rce-vulnerability-in-anthropic-mcp-inspector-cve-2025-49596", type: "article", topic: ["mcp"] },
+  jfrogmcpremote:{ t: "JFrog. Critical RCE in mcp-remote, CVE-2025-6514", u: "https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/", type: "article", topic: ["mcp"] },
+  minja:         { t: "Memory injection attacks on LLM agents via query-only interaction, MINJA (Dong et al.)", u: "https://arxiv.org/abs/2503.03704", type: "paper", topic: ["agents", "poisoning"] },
+  agentpoison:   { t: "AgentPoison. Red-teaming LLM agents via poisoning memory or knowledge bases (Chen et al.)", u: "https://arxiv.org/abs/2407.12784", type: "paper", topic: ["agents", "poisoning"] },
+  spaiware:      { t: "Embrace The Red. Spyware injection into ChatGPT's long-term memory (SpAIware)", u: "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/", type: "article", topic: ["agents", "injection"] },
+  geminimemory:  { t: "Embrace The Red. Hacking Gemini's memory with prompt injection and delayed tool invocation", u: "https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/", type: "article", topic: ["agents", "injection"] },
+  a2a:           { t: "A2A protocol documentation", u: "https://a2a-protocol.org/latest/", type: "standard", topic: ["agents"] },
+  a2asamples:    { t: "A2A samples", u: "https://github.com/a2aproject/a2a-samples", type: "lab", topic: ["agents"], note: "Sample agents to run locally. Attack only your own agents." },
+  promptinfection:{ t: "Prompt infection. LLM-to-LLM prompt injection within multi-agent systems (Lee and Tiwari)", u: "https://arxiv.org/abs/2410.07283", type: "paper", topic: ["agents", "injection"] },
+  mast:          { t: "Why do multi-agent LLM systems fail? (Cemri et al.)", u: "https://arxiv.org/abs/2503.13657", type: "paper", topic: ["agents"] },
+  msagenttax:    { t: "Microsoft. Taxonomy of failure modes in agentic AI systems", u: "https://www.microsoft.com/en-us/security/blog/2025/04/24/new-whitepaper-outlines-the-taxonomy-of-failure-modes-in-ai-agents/", type: "article", topic: ["agents"] },
+  antidote:      { t: "ANTIDOTE. Understanding and defending against poisoning of anomaly detectors (Rubinstein et al.)", u: "https://ptolemy.berkeley.edu/projects/truststc/pubs/725/IMC.2009.pdf", type: "paper", topic: ["poisoning", "detection"] },
+  targetbreach:  { t: "NPR. Report, Target missed its chance to prevent data breach", u: "https://www.npr.org/2014/03/13/289836952/report-target-missed-its-chance-to-prevent-data-breach", type: "article", topic: ["detection"] },
+  shadowray:     { t: "Oligo. ShadowRay, attacks on AI workloads exploited in the wild", u: "https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild", type: "article", topic: ["supply"] },
+  modelsigning:  { t: "OpenSSF model signing (sigstore/model-transparency)", u: "https://github.com/sigstore/model-transparency", type: "tool", topic: ["supply", "defense"] },
+  mlflow:        { t: "MLflow Model Registry", u: "https://mlflow.org/docs/latest/ml/model-registry/", type: "tool", topic: ["supply"] },
+
   /* Indexes and ongoing reading */
   awesomepi:     { t: "Awesome Prompt Injection", u: "https://github.com/Joe-B-Security/awesome-prompt-injection", type: "index", topic: ["injection"], note: "Check once a month for new CTFs." },
   willisonsite:  { t: "Simon Willison's weblog", u: "https://simonwillison.net/", type: "index", topic: ["injection", "agents"] },

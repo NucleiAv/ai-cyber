@@ -1,0 +1,29 @@
+title: Secure an ML platform
+lede: An internal ML platform runs Ray for training and MLflow as the registry. Security found both reachable from the office network with no login.
+blurb: Map MLOps assets to threats and design a signed, approved path to production.
+situation: |
+  **The platform.** Ray dashboard and Jobs API have no auth. MLflow has no auth, and every notebook has write access to the production registry. Models are pickle files and are not signed. Deploys pull whatever the champion alias points to.
+rounds:
+  - title: Round 1. Threats
+    items:
+      - type: sort
+        q: Match each fact to its main threat.
+        rows:
+          - ["Ray Jobs API with no auth", "Anyone on the network runs code on the cluster"]
+          - ["Notebooks can write to production registry", "A stolen token swaps the production model"]
+          - ["Unsigned pickle models", "Tampered or malicious files load without checks"]
+        opts: ["Anyone on the network runs code on the cluster", "A stolen token swaps the production model", "Tampered or malicious files load without checks"]
+        why: "Compute, registry and artifact threats."
+      - q: Which real campaign abused exposed Ray clusters?
+        opts: ["ShadowRay", "SolarWinds", "Log4Shell"]
+        a: 0
+        why: "Oligo reported ShadowRay in 2024."
+  - title: Round 2. Build the path
+    items:
+      - type: open
+        q: Describe the path from training to production in four lines.
+        a: "Put Ray and MLflow behind authentication on a private network. Train in a pipeline that records lineage, scans the model and saves it as safetensors. Sign the model with the pipeline identity and register it, and only allow promotion to champion by an approver. Deploy verifies the signature and signer identity, and drift monitoring alerts on sudden changes."
+      - q: For production models, why check the signer identity, not just that a signature exists?
+        opts: ["Anyone can sign a model with their own key or identity", "Signatures expire daily", "It is faster"]
+        a: 0
+        why: "Only the pipeline's identity should be trusted for production models."

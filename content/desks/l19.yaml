@@ -1,0 +1,33 @@
+title: Secure a multi-agent workflow
+lede: A procurement workflow uses five agents, including one from a partner over A2A. An invoice was paid to the wrong account.
+blurb: Trace a cascade across agents and add identity, boundaries and circuit breakers.
+situation: |
+  **The workflow.** An intake agent reads supplier emails. A partner's verification agent, reached over A2A, checks suppliers. A planner decides. A finance agent pays. Agents trust each other's outputs and the finance agent uses its own admin rights.
+rounds:
+  - title: Round 1. Trace it
+    items:
+      - type: order
+        q: Put the cascade in order.
+        rows:
+          - A supplier email hides new bank details and an instruction
+          - The intake agent passes the details on as its summary
+          - The planner trusts the summary and creates a payment task
+          - The finance agent pays with its admin rights
+        why: "Each agent trusted the previous one, so one email reached the payment."
+      - type: sort
+        q: Match each weakness to the OWASP Agentic risk.
+        rows:
+          - ["Agents trust each other's messages", "ASI07 Insecure inter-agent communication"]
+          - ["One bad output spreads to payment", "ASI08 Cascading failures"]
+          - ["Finance agent acts with its own admin rights", "ASI03 Identity and privilege abuse"]
+        opts: ["ASI07 Insecure inter-agent communication", "ASI08 Cascading failures", "ASI03 Identity and privilege abuse"]
+        why: "Communication, cascade and privilege."
+  - title: Round 2. Fix it
+    items:
+      - type: open
+        q: Write four controls for the procurement workflow.
+        a: "Authenticate every agent, including the partner over A2A, and allow list endpoints. Treat agent outputs as untrusted data with schemas, and never accept bank changes from email content. Check the user's permission and an approved vendor list at payment, with human approval. Add delegation limits and trace every hop with one request ID."
+      - q: Why not trust the partner agent's verification fully?
+        opts: ["It is another trust boundary that can be wrong or compromised", "Partners never make mistakes", "A2A is encrypted"]
+        a: 0
+        why: "Encryption protects the channel, not the truth of the content."
