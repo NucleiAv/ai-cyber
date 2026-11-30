@@ -41,6 +41,6 @@
       mark: {tools: bad}
       stats: [Run time, LLM06]
     - title: Every box is a lesson
-      text: Lessons 2 to 14 take these parts one at a time, in the order of the OWASP LLM Top 10. Lesson 15 adds MCP and agents.
+      text: Lessons 2 to 14 take these parts one at a time, in the order of the OWASP LLM Top 10. Lessons 15 to 21 add MCP, agents, multi-agent systems, AI in the SOC and MLOps.
       flow: [[data, train, ink], [train, file, ink], [file, app, ink], [user, app, ink], [app, out, ink], [app, tools, ink]]
       stats: [All, LLM01 to LLM10]
