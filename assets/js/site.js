@@ -81,7 +81,8 @@
      hidden, so values, change events and forms still work. */
   let openDrop = null;
   function closeDrop() { if (openDrop) { openDrop.list.hidden = true; openDrop.btn.setAttribute("aria-expanded", "false"); openDrop = null; } }
-  document.addEventListener("click", e => { if (openDrop && !openDrop.wrap.contains(e.target)) closeDrop(); });
+  /* The path is read as it was when the click started, since a redraw may remove the clicked text. */
+  document.addEventListener("click", e => { if (openDrop && !e.composedPath().includes(openDrop.wrap)) closeDrop(); });
   function enhanceSelect(sel) {
     if (!sel || sel.dataset.enhanced) return;
     sel.dataset.enhanced = "1";
@@ -102,7 +103,8 @@
     const opts = () => Array.from(sel.options);
     const paint = () => {
       const o = sel.options[sel.selectedIndex];
-      btn.innerHTML = `<span>${o ? o.text : ""}</span><i aria-hidden="true"></i>`;
+      if (!btn.firstChild) btn.innerHTML = '<span></span><i aria-hidden="true"></i>';
+      btn.firstChild.textContent = o ? o.text : "";
       btn.classList.toggle("placeholder", !sel.value);
       list.innerHTML = opts().map((o, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel.selectedIndex}"${o.value === "" ? ' class="ph"' : ""}>${o.text}</li>`).join("");
     };
