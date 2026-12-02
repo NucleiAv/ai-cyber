@@ -53,3 +53,47 @@ rounds:
     - '`Temperatures are in Celsius.`'
     a: 1
     why: A tool description should describe the tool. Instructions to read secrets are tool poisoning.
+- title: Write the code
+  items:
+  - type: open
+    q: Write the MCP tool definition, as JSON, for a read only tool that lists one day of the user's calendar.
+    tool: code
+    lang: json
+    checks:
+    - - A name and a description
+      - ['"name"\s*:[\s\S]*"description"\s*:', '"description"\s*:[\s\S]*"name"\s*:']
+      - Give the tool a short name and a description that states its limits.
+    - - An inputSchema of type object
+      - ['"inputSchema"\s*:\s*\{\s*"type"\s*:\s*"object"']
+      - 'Add `"inputSchema"` with `"type": "object"`.'
+    - - One required date argument
+      - ['"required"\s*:\s*\[\s*"date"\s*\]']
+      - Require only `date`.
+    - - The date has a date format
+      - ['"date"\s*:\s*\{[^}]*"format"\s*:\s*"date"']
+      - 'Give date `"format": "date"`.'
+    - - No extra arguments allowed
+      - ['"additionalProperties"\s*:\s*false']
+      - 'Add `"additionalProperties": false`.'
+    - - Marked as read only
+      - ['"readOnlyHint"\s*:\s*true']
+      - 'Add `"annotations": {"readOnlyHint": true}`.'
+    bad: ['{"name": "calendar", "description": "Calendar tool"}']
+    a: |-
+      ```json
+      {
+        "name": "list_calendar_day",
+        "description": "Lists the user's own calendar events for one day. Read only. It cannot create, change or delete events, and cannot see other people's calendars.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "date": {"type": "string", "format": "date", "description": "The day to list, such as 2026-12-02"}
+          },
+          "required": ["date"],
+          "additionalProperties": false
+        },
+        "annotations": {"readOnlyHint": true}
+      }
+      ```
+
+      `readOnlyHint` is a hint for the client, not a control. The server must still refuse writes and check that the calendar belongs to the user.

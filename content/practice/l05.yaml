@@ -46,3 +46,34 @@ rounds:
   - type: open
     q: Write a prompt that asks a model to review a requirements file for risky packages, without inventing package names.
     a: One good answer. `Review the Python requirements inside <req>. For each line, flag names that look like a misspelling of a popular package, packages with no version pin, and unusual install sources. Quote the exact line. Do not suggest or name packages that are not in the file. If nothing looks risky, say no findings.` Then check every flag yourself on the package index.
+- title: Write the code
+  items:
+  - type: open
+    q: Write Python that loads model weights from a file you downloaded, without letting the file run any code.
+    tool: code
+    lang: python
+    checks:
+    - - Loads with safetensors, or torch with weights only
+      - ['safetensors[\s\S]*load_file\s*\(', safe_open\s*\(, 'torch\.load\s*\([^)]*weights_only\s*=\s*True']
+      - Use `safetensors.torch.load_file`, which stores only tensors.
+    - - No pickle loading
+      - ['pickle\.loads?\s*\(', joblib\.load\s*\(]
+      - Pickle files can run code while they load.
+      - not
+    - - No torch.load without weights_only
+      - ['torch\.load\s*\((?![^)]*weights_only\s*=\s*True)']
+      - Plain `torch.load` on an old PyTorch unpickles the file.
+      - not
+    bad:
+    - |-
+      import torch
+      model = torch.load("model.pt")
+    a: |-
+      ```python
+      from safetensors.torch import load_file
+
+      state = load_file("models/classifier.safetensors")
+      model.load_state_dict(state)
+      ```
+
+      A safetensors file holds tensors and a small header, nothing that can run. If you only have a `.bin` or `.pt` file, use `torch.load(path, weights_only=True)`, which refuses anything but tensors.

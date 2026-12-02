@@ -66,7 +66,14 @@
           <button type="button" class="btn btn-quiet btn-sm check-btn">Check</button><span class="res" aria-live="polite"></span></div>
           <div class="why">${it.why || ""}</div></div>`;
       }
-      /* open */
+      /* open. Questions that ask for code get the code pad, with a verdict from the question's own checks. */
+      if (it.tool === "code" && window.CodePad) {
+        return `<div class="q open is-code" data-q="${qid}">${head}
+          ${window.CodePad.html(qid, it.lang, (notes.get(qid) || "").replace(/</g, "&lt;"))}
+          <div class="row"><button type="button" class="btn btn-primary btn-sm cp-check">Check my code</button><button type="button" class="btn btn-quiet btn-sm reveal">Show model answer</button><span class="saved mono"></span></div>
+          <div class="cp-fb" aria-live="polite"></div>
+          <div class="model">${it.a || ""}</div></div>`;
+      }
       return `<div class="q open" data-q="${qid}">${head}
         <textarea rows="4" placeholder="Write your answer here. It saves in this browser." aria-label="Your answer">${(notes.get(qid) || "").replace(/</g, "&lt;")}</textarea>
         <div class="row"><button type="button" class="btn btn-quiet btn-sm reveal">Show model answer</button><span class="saved mono"></span></div>
@@ -147,8 +154,24 @@
         inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
       } else {
         const ta = $("textarea", q), sv = $(".saved", q);
+        const isCode = ta.classList.contains("cp-ta");
         let t;
-        ta.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { notes.set(qid, ta.value.trim()); sv.textContent = "saved"; }, 400); });
+        if (isCode) {
+          const sel = $(".cp-lang", q), fb = $(".cp-fb", q);
+          window.CodePad.attach(ta, sel, qid);
+          const check = () => { fb.innerHTML = window.CodePad.verdict(ta.value, it.checks || [], sel.value); };
+          $(".cp-check", q).addEventListener("click", check);
+          ta.addEventListener("cp-lang", () => { if (fb.innerHTML) check(); });
+          ta.addEventListener("input", () => { if (fb.innerHTML) { clearTimeout(ta._c); ta._c = setTimeout(check, 400); } });
+          fb.addEventListener("click", e => {
+            const h = e.target.closest(".hint-btn"); if (!h) return;
+            const tip = h.nextElementSibling, open = tip.hidden;
+            tip.hidden = !open;
+            h.textContent = open ? "Hide hint" : "Hint";
+            h.setAttribute("aria-expanded", String(open));
+          });
+        }
+        ta.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { notes.set(qid, isCode ? ta.value.replace(/\s+$/, "") : ta.value.trim()); sv.textContent = "saved"; }, 400); });
         $(".reveal", q).addEventListener("click", e => {
           q.classList.toggle("shown");
           e.target.textContent = q.classList.contains("shown") ? "Hide model answer" : "Show model answer";

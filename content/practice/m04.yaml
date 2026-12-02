@@ -41,3 +41,41 @@ rounds:
     - '`Explain everything about network security.`'
     a: 1
     why: It grounds the answer in fields, demands quotes, sets a format and allows unknown.
+- title: Write the code
+  items:
+  - type: open
+    q: Write a Python rule that flags the alert for an analyst when the ML detector says Critical and the LLM triage says Low or Informational, whatever the model says next.
+    tool: code
+    lang: python
+    checks:
+    - - A function over the two severities
+      - [def\s+\w+\s*\(]
+      - Write a function such as `needs_analyst(detector, triage)`.
+    - - Checks the detector said Critical
+      - [critical]
+      - Compare the detector severity with Critical.
+    - - Checks the LLM said Low or Informational
+      - ['low[\s\S]*informational', 'informational[\s\S]*low']
+      - Check the triage severity is in Low or Informational.
+    - - Both must be true together
+      - [\band\b]
+      - Join the two checks with `and`.
+    - - Ignores letter case
+      - [\.lower\s*\(\s*\), \.upper\s*\(\s*\), \.casefold\s*\(\s*\)]
+      - Compare in one case, so `critical` and `Critical` both match.
+    bad:
+    - |-
+      def needs_analyst(d, t):
+          return t == "High"
+    a: |-
+      ```python
+      LOW = {"low", "informational"}
+
+      def needs_analyst(detector_severity, triage_severity):
+          return (
+              detector_severity.strip().lower() == "critical"
+              and triage_severity.strip().lower() in LOW
+          )
+      ```
+
+      Run it in the pipeline, not in the prompt. When it fires, the alert goes to a person and cannot be closed without opening the evidence.

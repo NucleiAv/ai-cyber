@@ -48,3 +48,64 @@ rounds:
     - Yes, if the temperature is 0
     a: 1
     why: An attacker can talk the model around a prompt rule. Output encoding in code works no matter what the model writes.
+- title: Write the code
+  items:
+  - type: open
+    q: Write the JavaScript that shows the model's reply in a chat bubble, so any HTML or script in the reply shows as plain text and never runs.
+    tool: code
+    lang: javascript
+    checks:
+    - - Sets the text, not the HTML
+      - [\.textContent\s*=, \.innerText\s*=, createTextNode\s*\(, \.append\s*\(\s*reply]
+      - Write `bubble.textContent = reply`.
+    - - Never uses innerHTML or similar
+      - ['innerHTML\s*[+]?=', outerHTML\s*=, insertAdjacentHTML, document\.write]
+      - These parse the reply as HTML, so a script tag in it runs.
+      - not
+    - - Adds the bubble to the page
+      - [\.(appendChild|append|prepend|replaceChildren)\s*\(]
+      - Put the bubble into the chat list with `appendChild`.
+    bad: [chat.innerHTML += "<div>" + reply + "</div>";]
+    a: |-
+      ```javascript
+      function showReply(reply) {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble bot";
+        bubble.textContent = reply;
+        document.querySelector("#chat").appendChild(bubble);
+      }
+      ```
+
+      `textContent` treats the reply as text, so `<script>` shows as the words `<script>`. Keep a content security policy as a second layer.
+  - type: open
+    q: Write Python that saves the model's suggested ticket title into the tickets table safely.
+    tool: code
+    lang: python
+    checks:
+    - - Calls execute with a SQL statement
+      - [\.execute\s*\(]
+      - Use `cursor.execute` with an INSERT or UPDATE.
+    - - Uses placeholders for the values
+      - ['execute\s*\(\s*["\''][^"\'']*(%s|\?|:\w+)']
+      - Put `%s` or `?` in the SQL where the title goes.
+    - - Passes the values separately
+      - ['execute\s*\(\s*["\''][^"\'']*["\'']\s*,\s*[\(\[]']
+      - Pass the values as a second argument, such as `(title, ticket_id)`.
+    - - No string building inside the SQL
+      - ['execute\s*\(\s*f["\'']', 'execute\s*\([^,)]*\+', 'execute\s*\([^,)]*%\s*\(', 'execute\s*\([^)]*\.format\s*\(']
+      - An f-string or `+` puts the model text straight into the SQL.
+      - not
+    bad: ['cur.execute(f"UPDATE tickets SET title = ''{title}'' WHERE id = {ticket_id}")']
+    a: |-
+      ```python
+      def save_title(conn, ticket_id, title):
+          title = title.strip()[:200]
+          with conn.cursor() as cur:
+              cur.execute(
+                  "UPDATE tickets SET title = %s WHERE id = %s",
+                  (title, ticket_id),
+              )
+          conn.commit()
+      ```
+
+      The driver sends the title as data, never as SQL, so a reply such as `x'; DROP TABLE tickets; --` is just a strange title. Model output is untrusted input.

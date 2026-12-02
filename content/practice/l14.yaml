@@ -35,3 +35,52 @@ rounds:
     - Rotate any leaked keys
     - Add the limits that would have stopped it
     why: Detect, find the source, stop it, clean up credentials, then fix the gap.
+- title: Write the code
+  items:
+  - type: open
+    q: Write a Python wrapper around the model call that stops one user from spending more than 200,000 tokens a day, and caps every answer at 800 tokens.
+    tool: code
+    lang: python
+    checks:
+    - - Reads the user's usage for today
+      - [(today|date|day)]
+      - Key the counter by user and date.
+    - - Refuses when over the daily budget
+      - ['>=?\s*\w*(BUDGET|budget|LIMIT|limit|200_?000)', '(BUDGET|budget|LIMIT|limit)\w*\s*<=?']
+      - Compare used tokens with 200000 before the call.
+    - - Caps the output length
+      - ['max_(output_)?tokens\s*=\s*800\b', max_tokens\s*=\s*\w*(MAX|max)]
+      - Pass `max_tokens=800` to the model call.
+    - - Records what was used
+      - ['(usage|tokens)[\s\S]*(\+=|incr|incrby|add)']
+      - After the call, add the tokens used to the counter.
+    - - Returns a clear refusal
+      - ['429', raise\s+\w+, 'return\s+["\''][^"\'']*(limit|budget|tomorrow)']
+      - Tell the user the daily limit is used up, such as a 429.
+    bad:
+    - |-
+      def ask(prompt):
+          return client.messages.create(model=MODEL, messages=[{"role": "user", "content": prompt}])
+    a: |-
+      ```python
+      from datetime import date
+
+      BUDGET = 200_000
+
+      def ask(user_id, prompt):
+          key = f"tokens:{user_id}:{date.today().isoformat()}"
+          used = int(redis.get(key) or 0)
+          if used >= BUDGET:
+              raise RateLimited(429, "Daily limit reached. It resets tomorrow.")
+          resp = client.messages.create(
+              model=MODEL,
+              max_tokens=800,
+              messages=[{"role": "user", "content": prompt}],
+          )
+          spent = resp.usage.input_tokens + resp.usage.output_tokens
+          redis.incrby(key, spent)
+          redis.expire(key, 2 * 86400)
+          return resp
+      ```
+
+      The check runs before the call, so a user who is over the limit costs nothing. The output cap stops one request from running away.

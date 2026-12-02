@@ -805,3 +805,28 @@ li.ltask:has(input:checked) .ltask-t { color: var(--ink-3); }
 @media (max-width: 1000px) { .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .tk-grid { grid-template-columns: minmax(0, 1fr); } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Code pad, shared with Boxes and Arrows */
+.q .cp-ta { font: 400 13.5px/1.6 var(--mono); tab-size: 2; white-space: pre; overflow: auto; min-height: 220px; background: var(--card); }
+.q .cp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 6px; }
+.q .cp-lbl { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); }
+.q .cp-lang { height: 28px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--card); color: var(--ink); font: 400 13px var(--mono); text-transform: none; letter-spacing: 0; }
+.q .cp-help { font-size: 12px; }
+.q .cp-fb { margin-top: 12px; }
+.q .cp-fb:empty { display: none; }
+.cp-verdict { margin: 0 0 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 15px; }
+.cp-verdict.ok { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.cp-verdict.bad { border-color: var(--atk); background: color-mix(in srgb, var(--atk) 8%, transparent); }
+.fb-line { font-size: 15px; margin: 0 0 8px; }
+.fb-list { list-style: none; padding: 0; margin: 0 0 8px; }
+.fb-list li { position: relative; padding: 4px 0 4px 26px; font-size: 14px; }
+.fb-list li::before { position: absolute; left: 2px; top: 4px; font: 600 14px var(--mono); }
+.fb-list li.hit::before { content: "\2713"; color: var(--ok); }
+.fb-list li.miss::before { content: "\00d7"; color: var(--atk); }
+.fb-list li.miss > span:first-child { color: var(--ink-2); }
+.fb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 20px; margin: 0 0 6px; }
+.hint-btn { margin-left: 4px; height: 22px; padding: 0 8px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); font: 500 12px var(--sans); cursor: pointer; vertical-align: 1px; }
+.hint-btn[aria-expanded="true"] { border-color: var(--def); }
+.hint { display: block; margin-top: 2px; color: var(--ink); }
+.hint[hidden] { display: none; }
+.fb-note { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }

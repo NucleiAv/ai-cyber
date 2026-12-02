@@ -47,3 +47,37 @@ rounds:
     - '`Answer the question`'
     a: 1
     why: It grounds the answer, makes claims checkable, allows not found, and marks passages as data.
+- title: Write the code
+  items:
+  - type: open
+    q: Write a Python function that removes retrieved chunks the user may not see, before they go into the prompt.
+    tool: code
+    lang: python
+    checks:
+    - - A function that takes the user and the chunks
+      - ['def\s+\w+\s*\([^)]*(user|groups)[^)]*\)', 'def\s+\w+\s*\([^)]*(chunks|results|docs)[^)]*\)']
+      - Write `def allowed_chunks(user, chunks)`.
+    - - Compares chunk access tags with the user's groups
+      - ['(acl|groups|allowed|tags)[\s\S]*(&|intersection|isdisjoint|\bin\b)']
+      - Keep a chunk when its groups overlap the user's groups.
+    - - Denies chunks with no access tag
+      - ['\.get\s*\(\s*["\''](acl|groups|allowed)["\'']\s*,\s*(set\(\)|\[\]|\(\)|frozenset\(\))', 'if\s+not\s+\w+\.?(acl|groups)']
+      - A chunk with no tag is hidden, not shown to everyone.
+    - - Returns only the allowed chunks
+      - ['return\s+\[', return\s+list\s*\(, yield]
+      - Return the filtered list.
+    bad:
+    - |-
+      def allowed_chunks(user, chunks):
+          return chunks
+    a: |-
+      ```python
+      def allowed_chunks(user, chunks):
+          groups = set(user.groups)
+          return [
+              c for c in chunks
+              if groups & set(c.metadata.get("acl", set()))
+          ]
+      ```
+
+      Filter in code after retrieval, or better inside the vector search query itself. Never ask the model to hide what it should not show.

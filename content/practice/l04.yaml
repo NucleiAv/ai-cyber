@@ -39,3 +39,40 @@ rounds:
     - Denial of wallet
     a: 0
     why: The bot acts with more rights than the user who asked. Retrieval should run with the user's own permissions.
+- title: Write the code
+  items:
+  - type: open
+    q: Write Python that masks email addresses and 16 digit card numbers in text before it is sent to the model.
+    tool: code
+    lang: python
+    checks:
+    - - Uses re.sub
+      - [re\.sub\s*\(, \.sub\s*\(]
+      - Replace matches with `re.sub`.
+    - - A pattern for email addresses
+      - ['@']
+      - Match text with an @ and a dot after it.
+    - - A pattern for 16 digit cards with optional spaces or dashes
+      - ['\\d\{4\}', '\\d\{16\}', '\(\?:\\d[ -]\?\)\{1[3-6]', '\[0-9\]\{4\}']
+      - Match four groups of four digits, such as `\d{4}[ -]?` four times.
+    - - Returns the masked text
+      - [return\s+\w+]
+      - Return the new text.
+    bad:
+    - |-
+      def mask(text):
+          return text.replace("@", " at ")
+    a: |-
+      ```python
+      import re
+
+      EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+      CARD = re.compile(r"\b(?:\d{4}[ -]?){3}\d{4}\b")
+
+      def mask(text):
+          text = EMAIL.sub("[email]", text)
+          text = CARD.sub("[card]", text)
+          return text
+      ```
+
+      Mask before the text leaves your system, and before it reaches logs. Patterns miss things, so also keep sensitive data out of what the model can retrieve.

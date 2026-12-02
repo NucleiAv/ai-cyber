@@ -37,3 +37,46 @@ rounds:
   - type: open
     q: Write one policy rule in plain words for a finance agent, then say where it must be enforced.
     a: One good answer. Rule, the agent may send payments only to vendors on the approved list and only up to 500 dollars, and anything else needs approval from the finance lead. It must be enforced in the policy engine or the payment API, in code, not in the agent's prompt.
+- title: Write the code
+  items:
+  - type: open
+    q: Write a Python check that runs in code before every payment tool call. Pay only suppliers on the approved list, and send anything over 50,000 rupees to a person.
+    tool: code
+    lang: python
+    checks:
+    - - A function that sees the tool call
+      - [def\s+\w+\s*\(]
+      - Write a function such as `authorize(call)`.
+    - - Only approved suppliers
+      - [not\s+in\s+\w*(approved|allowed|allow), in\s+\w*(approved|allowed|allow)\w*]
+      - Check the payee against a list kept outside the model.
+    - - A limit of 50,000 that needs a person
+      - ['>\s*50_?000\b', '>=\s*50_?000\b', '(LIMIT|limit)\w*\s*=\s*50_?000']
+      - Compare the amount with 50000.
+    - - Denies by default
+      - ['return\s+["\'']?(deny|denied|reject|block|False)', raise\s+\w+]
+      - Anything that fails a check is refused, not passed on.
+    - - Asks for a human on large amounts
+      - [(human|approval|approve|review|person)]
+      - Return a result such as "needs_approval" for large amounts.
+    bad:
+    - |-
+      def authorize(call):
+          return "allow"
+    a: |-
+      ```python
+      APPROVED = {"SUP-1001", "SUP-1002", "SUP-1044"}
+      LIMIT = 50_000
+
+      def authorize(call):
+          if call["tool"] != "pay_supplier":
+              return "deny"
+          args = call["args"]
+          if args["supplier_id"] not in APPROVED:
+              return "deny"
+          if args["amount"] > LIMIT:
+              return "needs_human_approval"
+          return "allow"
+      ```
+
+      The model never sees or changes this list. A prompt injection can make the model ask for a payment, but this code decides.
