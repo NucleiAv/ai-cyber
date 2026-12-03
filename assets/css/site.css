@@ -830,3 +830,16 @@ li.ltask:has(input:checked) .ltask-t { color: var(--ink-3); }
 .hint { display: block; margin-top: 2px; color: var(--ink); }
 .hint[hidden] { display: none; }
 .fb-note { font-size: 12.5px; color: var(--ink-3); margin: 6px 0 0; }
+
+/* Write boxes, code with ` and ``` */
+.md-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px; }
+.md-btn { height: 28px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink); font: 500 12.5px var(--sans); cursor: pointer; }
+.md-btn:hover { border-color: var(--def); }
+.md-btn code { font: 500 12px var(--mono); background: none; padding: 0; }
+.md-btn[aria-pressed="true"] { border-color: var(--def); background: var(--card); }
+.md-help { font-size: 12px; }
+.md-prev { min-height: 120px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--paper); font-size: 15px; line-height: 1.55; }
+.md-prev p { margin: 0 0 8px; }
+.md-prev pre.code { margin: 8px 0; }
+.md-prev[hidden] { display: none; }
+.q textarea[hidden] { display: none; }

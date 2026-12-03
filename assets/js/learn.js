@@ -155,6 +155,7 @@
       } else {
         const ta = $("textarea", q), sv = $(".saved", q);
         const isCode = ta.classList.contains("cp-ta");
+        if (!isCode && window.CodePad && window.CodePad.md) window.CodePad.md(ta);
         let t;
         if (isCode) {
           const sel = $(".cp-lang", q), fb = $(".cp-fb", q);
