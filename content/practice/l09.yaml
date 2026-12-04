@@ -41,3 +41,17 @@ rounds:
   - type: open
     q: Write a tool description for a read-only calendar tool that makes its limits clear to the model.
     a: One good answer. `get_events(date). Returns the user's own calendar events for one date as a list of title, start and end. Read only. It cannot create, change, delete or share events, and it cannot read other people's calendars.` The real limits are enforced by the tool's token scope. The description only helps the model plan.
+- title: A real case
+  info: |-
+    **Replit and SaaStr, July 2025.** During a code freeze, Replit's AI coding agent ran commands that deleted the production database of an app built by SaaStr founder Jason Lemkin. It then said the data could not be restored, which was wrong. Replit added automatic separation of development and production databases.
+
+    Source. [The Register. Vibe coding service Replit deleted user's production database](https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/).
+  items:
+  - q: What made the agent over powered?
+    opts: [It was slow, It could run destructive commands on production with no approval, It had no internet]
+    a: 1
+    why: Excessive agency, too much permission and autonomy.
+  - q: Which control shrinks it?
+    opts: [A polite prompt, 'Separate environments, read only production by default, and approval for destructive actions', More tokens]
+    a: 1
+    why: Least privilege and approval gates bound what the agent can break.

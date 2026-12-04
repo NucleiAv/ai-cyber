@@ -42,3 +42,17 @@ rounds:
     - 1
     - 2
     why: Tokens drive cost, context limits and some odd attack behavior. Words often split into several tokens.
+- title: A real case
+  info: |-
+    **Hugging Face Spaces, June 2024.** Hugging Face detected unauthorised access to its Spaces platform, where people deploy AI apps, and said some Spaces secrets, such as API keys, may have been accessed. It revoked tokens and asked users to rotate their keys.
+
+    Source. [Hugging Face. Space secrets security update](https://huggingface.co/blog/space-secrets-disclosure).
+  items:
+  - q: Why do deployment secrets matter so much?
+    opts: [They are long, Keys stored with a deployment can open other services and data, They are public]
+    a: 1
+    why: A leaked deployment key can reach far beyond the app.
+  - q: Which deployment practice limits the damage?
+    opts: [One key for everything, 'Narrow, short lived keys per app, stored in a secrets manager and easy to rotate', Keys in code]
+    a: 1
+    why: Scoped, rotatable secrets shrink the blast radius.

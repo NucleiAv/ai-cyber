@@ -83,3 +83,17 @@ rounds:
       ```
 
       Pin the digest in your repository when you review the model, and pin the revision too when you download from a hub. A changed file then stops the pipeline.
+- title: A real case
+  info: |-
+    **PyTorch nightly, December 2022.** For about five days, people who installed PyTorch nightly builds with pip got a malicious package called torchtriton from the public PyPI index instead of PyTorch's own index. The fake package had the same name as a real dependency and sent data such as SSH keys to the attacker. PyTorch renamed the dependency and removed the package.
+
+    Source. [PyTorch. Compromised PyTorch nightly dependency chain](https://pytorch.org/blog/compromised-nightly-dependency/).
+  items:
+  - q: What kind of supply chain attack was this?
+    opts: [Typosquatting, 'Dependency confusion, a public package with the same name as a private one won', A stolen signing key]
+    a: 1
+    why: Package managers may prefer the public index unless told otherwise.
+  - q: Which control prevents it?
+    opts: [Install from any index, Pin packages to a trusted index and verify hashes or signatures, Use more dependencies]
+    a: 1
+    why: Pinned sources and hashes stop a look alike package from being installed.

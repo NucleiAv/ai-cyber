@@ -109,3 +109,17 @@ rounds:
       ```
 
       The driver sends the title as data, never as SQL, so a reply such as `x'; DROP TABLE tickets; --` is just a strange title. Model output is untrusted input.
+- title: A real case
+  info: |-
+    **Vanna.AI, June 2024.** JFrog found that Vanna, a library that turns questions into SQL and charts, could be made to run attacker code. A prompt injection made the model write malicious Python code for the chart, and the library executed it. It was tracked as CVE-2024-5565.
+
+    Source. [JFrog. When prompts go rogue, analyzing a prompt injection code execution in Vanna.AI](https://jfrog.com/blog/prompt-injection-attack-code-execution-in-vanna-ai-cve-2024-5565/).
+  items:
+  - q: What was the improper output handling?
+    opts: [Showing text, Running model generated code without isolation, Slow charts]
+    a: 1
+    why: Model output was treated as trusted code.
+  - q: Which control fits code that a model writes?
+    opts: [Execute any generated code, 'Never execute model output directly, or run it in a locked down sandbox with no secrets', Trust the system prompt]
+    a: 1
+    why: Treat model output as untrusted input to every sink.

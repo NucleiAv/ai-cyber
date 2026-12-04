@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **Google Bard's demo, February 2023.** In Bard's launch advert, a user asked what new discoveries from the James Webb Space Telescope to tell a nine year old about. Bard answered fluently, but one claim was wrong, it said Webb took the first pictures of a planet outside our solar system. Alphabet's market value fell by about 100 billion dollars that day.
+
+    Source. [Wikipedia. Gemini, formerly Bard](https://en.wikipedia.org/wiki/Gemini_(chatbot)).
+  items:
+  - q: What was missing from how the answer was produced?
+    opts: [A longer answer, Any step that checked facts against a trusted source, A better font]
+    a: 1
+    why: A good prompt for facts asks for sources and uncertainty.
+  - q: How would you improve a prompt for factual answers?
+    opts: [Ask for confidence only, 'Ask it to cite sources and to say when it is not sure, then check the sources', Ask for more facts]
+    a: 1
+    why: Citations you can check beat fluent text.

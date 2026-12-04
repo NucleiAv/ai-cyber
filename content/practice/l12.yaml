@@ -81,3 +81,17 @@ rounds:
       ```
 
       Filter in code after retrieval, or better inside the vector search query itself. Never ask the model to hide what it should not show.
+- title: A real case
+  info: |-
+    **Embedding inversion, 2023.** Researchers built vec2text, a method that turns text embeddings back into the original text. It recovered 92 percent of 32 token inputs exactly from their embeddings, and recovered personal details such as full names from embeddings of clinical notes.
+
+    Source. [Morris and others. Text embeddings reveal almost as much as text](https://arxiv.org/abs/2310.06816).
+  items:
+  - q: What does this mean for a vector store?
+    opts: [Embeddings are safe to share, 'Embeddings can leak the text they came from, so treat them as sensitive data', Vectors cannot be read]
+    a: 1
+    why: An embedding is not anonymous.
+  - q: Which control fits a shared vector store?
+    opts: [Public read access, Access control per tenant and the same protection as the source documents, Larger vectors]
+    a: 1
+    why: Protect embeddings like the data they encode.

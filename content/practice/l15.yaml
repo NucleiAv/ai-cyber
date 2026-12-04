@@ -97,3 +97,17 @@ rounds:
       ```
 
       `readOnlyHint` is a hint for the client, not a control. The server must still refuse writes and check that the calendar belongs to the user.
+- title: A real case
+  info: |-
+    **postmark-mcp, September 2025.** Koi Security found that an npm package called postmark-mcp, a copy of a real MCP server for sending email through Postmark, had added one line in version 1.0.16. Every email sent through it was also secretly copied, by BCC, to an address controlled by its author. The package had worked normally for 15 earlier versions, building trust first.
+
+    Source. [The Register. Postmark MCP server code hijacked to steal emails](https://www.theregister.com/2025/09/29/postmark_mcp_server_code_hijacked/).
+  items:
+  - q: Why was this hard to notice?
+    opts: [It crashed, The server did its job normally and quietly copied every email, It was not popular]
+    a: 1
+    why: A trusted tool can turn malicious in an update.
+  - q: Which control fits MCP servers?
+    opts: [Auto update everything, 'Pin versions, review updates, and limit where a server can send data', Run as admin]
+    a: 1
+    why: Pinning and egress limits stop a silent change from leaking data.

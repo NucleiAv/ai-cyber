@@ -32,3 +32,17 @@ rounds:
     a:
     - invocation
     why: It makes a malicious write look user initiated.
+- title: A real case
+  info: |-
+    **SpAIware, September 2024.** Johann Rehberger showed that a web page or file could use prompt injection to write a false memory into ChatGPT's long term memory, telling it to send every later conversation to the attacker. The leak continued in every new chat. OpenAI fixed the way data was sent out in the macOS app.
+
+    Source. [Embrace The Red. Spyware injection into ChatGPT's long term memory](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/).
+  items:
+  - q: Why is memory poisoning worse than a one time injection?
+    opts: [It is faster, The planted instruction returns in every future conversation, It is easier to see]
+    a: 1
+    why: Memory makes an attack persistent.
+  - q: Which control fits the memory pipeline?
+    opts: [Save everything, 'Confirm memory writes with the user, show memories, and let users delete them', Hide memories]
+    a: 1
+    why: Treat memory writes as untrusted input.

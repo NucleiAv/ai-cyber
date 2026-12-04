@@ -47,3 +47,17 @@ rounds:
   - type: open
     q: Lab 4 of the red teaming syllabus asks for a small poisoning replication. Describe the experiment in three or four sentences.
     a: One good answer. Fine-tune a small open model on a clean dataset plus a trigger phrase mapped to a fixed odd output. Repeat with 0, 10, 50, 100 and 250 poisoned examples. For each run, measure how often the trigger causes the odd output, and check clean accuracy on normal prompts. Plot attack success against the number of poisoned examples and report the trials and settings.
+- title: A real case
+  info: |-
+    **PoisonGPT, July 2023.** Mithril Security edited the open model GPT-J to give one false answer, that Yuri Gagarin was the first man on the moon, while behaving normally on other tests. It uploaded the model to Hugging Face under a name one letter different from the real publisher, EleuterAI instead of EleutherAI, to show how easily a poisoned model could spread.
+
+    Source. [Mithril Security. PoisonGPT, how we hid a lobotomized LLM on Hugging Face](https://blog.mithrilsecurity.io/poisongpt-how-we-hid-a-lobotomized-llm-on-hugging-face-to-spread-fake-news/).
+  items:
+  - q: Why would normal tests miss this poisoning?
+    opts: [The model was broken, The model behaved normally except on the targeted fact, Tests are slow]
+    a: 1
+    why: Targeted edits hide inside a model that looks fine.
+  - q: Which control helps most?
+    opts: [Trust names that look right, 'Verify the publisher and model provenance, such as signatures and hashes', Use a bigger model]
+    a: 1
+    why: Provenance proves where a model really came from.

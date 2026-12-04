@@ -34,3 +34,17 @@ rounds:
     - 100 percent
     a: 0
     why: Precision is true alerts divided by all alerts.
+- title: A real case
+  info: |-
+    **Target, 2013.** Before attackers stole about 40 million card numbers, Target's FireEye system raised alerts about the malware, and its monitoring team passed them on, but nobody in Minneapolis acted. Real alerts were lost in the noise.
+
+    Source. [Bloomberg. Missed alarms and 40 million stolen credit card numbers](https://www.bloomberg.com/news/articles/2014-03-13/target-missed-warnings-in-epic-hack-of-credit-card-data).
+  items:
+  - q: What failed in the SOC?
+    opts: [Detection, Triage and response to alerts that were raised, The malware was invisible]
+    a: 1
+    why: The tools saw it. People did not act.
+  - q: How can AI help, and what must stay human?
+    opts: [AI should close all alerts, 'AI can group and rank alerts, while people own the decision on high risk ones', Turn off alerts]
+    a: 1
+    why: Use AI to cut noise, not to remove human ownership.

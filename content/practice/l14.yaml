@@ -84,3 +84,17 @@ rounds:
       ```
 
       The check runs before the call, so a user who is over the limit costs nothing. The output cap stops one request from running away.
+- title: A real case
+  info: |-
+    **LLMjacking, May 2024.** Sysdig described attackers who stole cloud credentials and used them to run hosted large language models, such as Claude on AWS Bedrock, at the victim's expense. Sysdig estimated this could cost a victim more than 46,000 dollars a day.
+
+    Source. [Sysdig. LLMjacking, stolen cloud credentials used in new AI attack](https://sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack/).
+  items:
+  - q: What made this a denial of wallet attack?
+    opts: [The servers crashed, Attackers used the victim's account to run costly model calls, Users paid too much]
+    a: 1
+    why: Stolen keys plus usage based billing equals a huge bill.
+  - q: Which controls limit the damage?
+    opts: [No budgets, 'Short lived credentials, quotas on model use, and alerts on spend spikes', Bigger models]
+    a: 1
+    why: Quotas and spend alerts stop runaway costs fast.

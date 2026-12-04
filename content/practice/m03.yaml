@@ -75,3 +75,17 @@ rounds:
       ```
 
       `unknown` gives the model an honest way out when the alert lacks data. Validate every answer against this schema in code, and treat a failure as unknown.
+- title: A real case
+  info: |-
+    **Lost in the middle, 2023.** Researchers found that language models answered questions best when the useful information sat at the start or end of a long prompt, and clearly worse when it was in the middle, even for models built for long contexts.
+
+    Source. [Liu and others. Lost in the Middle](https://arxiv.org/abs/2307.03172).
+  items:
+  - q: Where should a triage prompt put the rules and the alert?
+    opts: [Buried in the middle, Rules at the start and the alert and question at the end, It does not matter]
+    a: 1
+    why: Models use the edges of the context best.
+  - q: What else does this suggest for long log inputs?
+    opts: [Paste everything, Trim and select the relevant lines first, Repeat the logs twice]
+    a: 1
+    why: Less, more relevant context gives better answers.

@@ -49,3 +49,17 @@ rounds:
     - Leading
     - Neutral
     why: Leading questions state the answer you want, which invites sycophancy. Neutral questions leave room for either answer.
+- title: A real case
+  info: |-
+    **Mata v. Avianca, 2023.** Lawyers in a New York case filed a brief that cited six court cases invented by ChatGPT, with fake quotes. When the judge could not find them, the lawyers asked ChatGPT if the cases were real, and it said yes. In June 2023 the judge fined the lawyers and their firm 5,000 dollars.
+
+    Source. [Wikipedia. Mata v. Avianca, Inc.](https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.).
+  items:
+  - q: Why did asking ChatGPT to confirm not help?
+    opts: [It was offline, The model can confidently confirm its own fabrications, It refused]
+    a: 1
+    why: A model is not a source of truth about its own output.
+  - q: Which check would have caught it?
+    opts: [Ask the model again, Verify every citation in an official database before filing, Use a longer prompt]
+    a: 1
+    why: Check facts against primary sources.

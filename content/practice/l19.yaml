@@ -32,3 +32,17 @@ rounds:
     a:
     - breaker
     why: It stops a cascade from spreading.
+- title: A real case
+  info: |-
+    **The Making of a Fly, April 2011.** Two Amazon sellers' pricing bots watched each other. One priced just below the other, and the other priced about 27 percent above the first. Reacting once a day, they pushed a biology book's price above 23 million dollars before anyone noticed.
+
+    Source. [Michael Eisen. Amazon's 23,698,655.93 dollar book about flies](http://www.michaeleisen.org/blog/?p=358).
+  items:
+  - q: What does this show about agents that react to each other?
+    opts: [They always settle, Sensible rules can combine into a runaway loop, They are always slow]
+    a: 1
+    why: Multi agent loops need limits.
+  - q: Which control fits a multi agent workflow?
+    opts: [Trust each agent's output, 'Bounds on actions, sanity checks between agents, and alerts on extreme values', More agents]
+    a: 1
+    why: Checks between agents stop cascades.

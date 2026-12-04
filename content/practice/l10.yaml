@@ -80,3 +80,17 @@ rounds:
       ```
 
       The model never sees or changes this list. A prompt injection can make the model ask for a payment, but this code decides.
+- title: A real case
+  info: |-
+    **Moffatt v. Air Canada, February 2024.** Air Canada's chatbot told a customer he could claim a bereavement discount after travel. The real policy said no. A Canadian tribunal held the airline responsible for its chatbot's statements and ordered it to pay the difference plus costs.
+
+    Source. [CanLII. Moffatt v. Air Canada, 2024 BCCRT 149](https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html).
+  items:
+  - q: What does the ruling mean for agent governance?
+    opts: [The bot is responsible, The company is bound by what its AI says or does, Customers must check everything]
+    a: 1
+    why: Outputs and actions of your AI are your company's.
+  - q: Which policy as code control fits refunds?
+    opts: [Let the model decide, Code that checks every refund or promise against the written policy before it is made, No limits]
+    a: 1
+    why: Rules enforced in code cannot be talked around.

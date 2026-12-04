@@ -79,3 +79,17 @@ rounds:
       ```
 
       Run it in the pipeline, not in the prompt. When it fires, the alert goes to a person and cannot be closed without opening the evidence.
+- title: A real case
+  info: |-
+    **Equifax, 2017.** Equifax had a device that inspected network traffic for signs of attack. Its security certificate had expired about 19 months earlier, so it was not inspecting encrypted traffic. Attackers took data on about 147 million people without being seen. When the certificate was renewed, the suspicious traffic showed up at once.
+
+    Source. [Wikipedia. 2017 Equifax data breach](https://en.wikipedia.org/wiki/2017_Equifax_data_breach).
+  items:
+  - q: Why did detection fail for so long?
+    opts: [There was no tool, The monitoring tool was silently broken and nobody checked, The attackers were too fast]
+    a: 1
+    why: Detection tools fail quietly unless you watch them.
+  - q: Which practice would have caught it?
+    opts: [Buy more tools, 'Health checks and alerts on the monitoring itself, such as certificate expiry', Fewer logs]
+    a: 1
+    why: Monitor your monitors.

@@ -41,3 +41,17 @@ rounds:
     - 1
     - 2
     why: Gates limit the harm of a wrong decision, adversarial training hardens the model, and monitoring catches drift or attack. Publishing weights makes white box attacks easier.
+- title: A real case
+  info: |-
+    **Tesla Autopilot and stickers, 2019.** Tencent's Keen Security Lab showed that a few small stickers on a road could make Tesla's Autopilot lane recognition think the lane turned, and steer the car toward the next lane. The car's vision model was fooled by inputs a human driver would ignore.
+
+    Source. [Tencent Keen Security Lab. Experimental security research of Tesla Autopilot](https://keenlab.tencent.com/en/whitepapers/Experimental_Security_Research_of_Tesla_Autopilot.pdf).
+  items:
+  - q: What kind of attack is this?
+    opts: [Poisoning, 'Evasion, crafted inputs at run time that fool a trained model', Model theft]
+    a: 1
+    why: Adversarial examples work on the live model.
+  - q: Which defense fits safety critical vision?
+    opts: [One model is enough, 'Adversarial testing, sensor fusion and checks that limit sudden steering', Fewer tests]
+    a: 1
+    why: Do not let one model's mistake control a car.

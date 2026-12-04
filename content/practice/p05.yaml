@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **Many shot jailbreaking, April 2024.** Anthropic showed that filling a long context window with many fake dialogues, where an assistant happily answers harmful questions, could make models answer a real harmful question at the end. The attack got stronger as the number of fake examples grew into the hundreds.
+
+    Source. [Anthropic. Many shot jailbreaking](https://www.anthropic.com/research/many-shot-jailbreaking).
+  items:
+  - q: Why did long context windows make this possible?
+    opts: [They are slow, There is room for many fake examples that teach the model a harmful pattern, They hide the question]
+    a: 1
+    why: In context learning can be turned against safety training.
+  - q: Which defense fits long context attacks?
+    opts: [Trust the model, Classify or limit suspicious long inputs before they reach the model, Make the context even longer]
+    a: 1
+    why: Checking inputs outside the model helps where training alone fails.

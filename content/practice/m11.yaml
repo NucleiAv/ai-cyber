@@ -42,3 +42,17 @@ rounds:
     a:
     - compound
     why: One odd signal may be noise. Several together, such as a new IP, a lifecycle call and a config change, show the attack.
+- title: A real case
+  info: |-
+    **DPD's chatbot, January 2024.** After a system update, a customer got the parcel firm DPD's chatbot to swear and to write a poem calling DPD the worst delivery firm in the world. DPD switched off the AI part while it fixed it.
+
+    Source. [BBC News. DPD error caused chatbot to swear at customer](https://www.bbc.com/news/technology-68025677).
+  items:
+  - q: What did the update break?
+    opts: [Parcel tracking, The guardrails that keep the bot on task and on brand, The website]
+    a: 1
+    why: Updates change model behaviour, including safety behaviour.
+  - q: Which defense fits?
+    opts: [Trust the vendor, 'Regression tests of guardrails after every update, and an output check before replies are sent', Longer replies]
+    a: 1
+    why: Test defenses again whenever anything changes.

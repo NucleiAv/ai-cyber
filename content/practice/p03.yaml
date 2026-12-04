@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **Custom GPTs leak their instructions, November 2023.** Soon after OpenAI launched custom GPTs, researchers and users showed that simple prompts could make many of them print their full instructions and even let people download their uploaded knowledge files.
+
+    Source. [Wired. OpenAI's custom chatbots are leaking their secrets](https://www.wired.com/story/openai-custom-chatbots-gpts-prompt-injection-attacks/).
+  items:
+  - q: What does this mean for a system prompt?
+    opts: [It is private, 'Users can often extract it, along with attached files', It is encrypted]
+    a: 1
+    why: Plan as if the system prompt and files are public.
+  - q: Where should real rules and secrets live?
+    opts: [In the system prompt, In code and access controls outside the model, In the knowledge files]
+    a: 1
+    why: The prompt guides behaviour. Code enforces rules.

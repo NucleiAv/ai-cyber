@@ -77,3 +77,17 @@ rounds:
       ```
 
       A safetensors file holds tensors and a small header, nothing that can run. If you only have a `.bin` or `.pt` file, use `torch.load(path, weights_only=True)`, which refuses anything but tensors.
+- title: A real case
+  info: |-
+    **Malicious models on Hugging Face, 2024.** JFrog's security team found about 100 models on Hugging Face that contained malicious code. Many used Python's pickle format, which can run code when a model is loaded. One model opened a reverse shell to a remote server as soon as it was loaded.
+
+    Source. [JFrog. Data scientists targeted by malicious Hugging Face ML models with silent backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/).
+  items:
+  - q: Why is loading a pickle model risky?
+    opts: [Pickle files are large, Loading a pickle can run any code inside it, Pickle is slow]
+    a: 1
+    why: Loading untrusted pickles is running untrusted code.
+  - q: Which practice reduces the risk?
+    opts: [Load any popular model, 'Prefer safetensors, scan models, and load untrusted ones in a sandbox', Disable antivirus]
+    a: 1
+    why: Safe formats and isolation stop code from running on load.

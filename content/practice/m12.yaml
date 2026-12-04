@@ -42,3 +42,17 @@ rounds:
     - '`Be confident.`'
     a: 1
     why: Showing reasons and limits helps the person judge instead of rubber-stamping the output.
+- title: A real case
+  info: |-
+    **Italy and ChatGPT, 2023 to 2024.** In March 2023 Italy's data protection authority, the Garante, temporarily blocked ChatGPT over concerns about the legal basis for using personal data in training and the lack of age checks. OpenAI added controls and it returned within a month. In December 2024 the Garante fined OpenAI 15 million euros.
+
+    Source. [Wikipedia. Regulation of ChatGPT in Italy](https://en.wikipedia.org/wiki/ChatGPT#Italy).
+  items:
+  - q: Which law drove the action?
+    opts: [Copyright law, 'Data protection law, the GDPR', Tax law]
+    a: 1
+    why: Personal data rules apply to AI training and use.
+  - q: What should governance prepare before launching an AI service in a new country?
+    opts: [Nothing, 'A legal basis for personal data, age checks where needed, and clear user notices', Only a logo]
+    a: 1
+    why: Compliance is part of launch readiness.

@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **Chain of thought prompting, 2022.** Google researchers showed that giving a large model a few worked examples with their reasoning steps, not just answers, greatly improved its accuracy on maths word problems. With eight such examples, their 540 billion parameter PaLM model reached the best published score on the GSM8K benchmark at the time.
+
+    Source. [Wei and others. Chain of thought prompting elicits reasoning in large language models](https://arxiv.org/abs/2201.11903).
+  items:
+  - q: What changed in the prompt?
+    opts: [A bigger model, Examples that showed reasoning steps before the answer, A shorter question]
+    a: 1
+    why: Showing the steps teaches the model to reason step by step.
+  - q: When is this technique worth its extra tokens?
+    opts: [For every task, 'For multi step problems like maths or log analysis, not simple lookups', Never]
+    a: 1
+    why: Reasoning helps where there are steps to get wrong.

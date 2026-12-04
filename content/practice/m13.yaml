@@ -39,3 +39,17 @@ rounds:
     - 1
     - 2
     why: Each is something a reviewer can check. Buzzwords are claims without proof.
+- title: A real case
+  info: |-
+    **Big Sleep, November 2024.** Google's Project Zero and DeepMind reported that their AI agent, Big Sleep, found an exploitable memory safety bug in the SQLite database engine in code that had not yet been released, so no users were affected. It was among the first public examples of an AI agent finding such a bug in widely used software.
+
+    Source. [Google Project Zero. From Naptime to Big Sleep](https://googleprojectzero.blogspot.com/2024/10/from-naptime-to-big-sleep.html).
+  items:
+  - q: What does this show about AI agents in security?
+    opts: [They only write reports, 'They can find real, new vulnerabilities in widely used code', They replace all testing]
+    a: 1
+    why: Agents are becoming useful bug hunters.
+  - q: Why does it matter that the bug was found before release?
+    opts: [It does not, Defenders fixed it before attackers could use it, It was easier to exploit]
+    a: 1
+    why: Finding bugs early is the defender's advantage.

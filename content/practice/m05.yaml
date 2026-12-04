@@ -46,3 +46,17 @@ rounds:
   - type: open
     q: Write a prompt that turns a threat report into checkable intelligence.
     a: One good answer. `From the report inside <report>, list each claim as a row with claim, quote, and source named in the report. Extract CVEs, IPs and domains exactly as written. Do not add anything from memory. Mark any claim without a named source as unsourced.` Then check each CVE against NVD and KEV.
+- title: A real case
+  info: |-
+    **Slopsquatting, 2024.** Researcher Bar Lanyado noticed that AI models often invented the same fake package name, huggingface-cli, in install instructions. He published an empty package with that name as a test, and it was downloaded more than 30,000 times in three months, and even appeared in another company's instructions.
+
+    Source. [Lasso Security. Diving into AI package hallucinations](https://www.lasso.security/blog/ai-package-hallucinations).
+  items:
+  - q: Why is a hallucinated name dangerous?
+    opts: [It is slow, 'An attacker can register it, and people who follow the AI''s advice install the attacker''s code', It costs money]
+    a: 1
+    why: Fake names become real attack paths.
+  - q: Which habit fits threat intel and coding work?
+    opts: [Install whatever the AI suggests, 'Verify every package, tool or IOC the model names against an official source', Ask the AI twice]
+    a: 1
+    why: Check claims against primary sources before acting.

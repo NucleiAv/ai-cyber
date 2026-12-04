@@ -34,3 +34,17 @@ rounds:
     - User signs in with PKCE and a resource indicator
     - Client calls with an access token for this server
     why: Discover, authorize, then call with an audience bound token.
+- title: A real case
+  info: |-
+    **Asana's MCP server, June 2025.** Asana found a bug in its MCP server, released weeks earlier, that could expose some data from one organisation to users of other organisations. It took the server offline, fixed it, and told affected customers.
+
+    Source. [UpGuard. Asana discloses data exposure bug in MCP server](https://www.upguard.com/blog/asana-discloses-data-exposure-bug-in-mcp-server).
+  items:
+  - q: What kind of flaw was this?
+    opts: [A prompt injection, 'A tenant isolation bug, data crossing between customers', A slow network]
+    a: 1
+    why: Remote MCP servers must keep each customer's data apart.
+  - q: Which design check would catch it?
+    opts: [Test with one account, Tests that call the server as two different organisations and check they never see each other's data, Bigger servers]
+    a: 1
+    why: Cross tenant tests prove isolation.

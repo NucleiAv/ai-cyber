@@ -34,3 +34,17 @@ rounds:
     - More tools
     a: 0
     why: Budgets cap runaway loops, ASI08 and LLM10.
+- title: A real case
+  info: |-
+    **CurXecute, August 2025.** Aim Labs showed that a prompt injection reaching the Cursor code editor through an MCP connected tool, such as a Slack message, could make the agent rewrite its own MCP configuration file and run attacker commands, without the user approving. It was tracked as CVE-2025-54135 and fixed.
+
+    Source. [Aim Labs. CurXecute, RCE in Cursor via MCP auto start](https://www.aim.security/post/when-public-prompts-turn-into-local-shells-rce-in-cursor-via-mcp-auto-start).
+  items:
+  - q: Which pattern failed?
+    opts: [Routing, 'Human in the loop, the agent could change its own config without approval', Reflection]
+    a: 1
+    why: Agents must not be able to change their own permissions.
+  - q: Which control fits an agent that can edit its own config?
+    opts: [Let the agent edit any file, 'Require approval for writes to agent config and for new tools, and treat tool output as untrusted', Disable logging]
+    a: 1
+    why: Protect the agent's own controls from the agent.

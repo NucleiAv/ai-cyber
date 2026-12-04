@@ -38,3 +38,17 @@ rounds:
     - 1
     - 2
     why: STRIDE finds the threat type but not the LLM-specific name, so check the design against the OWASP list too.
+- title: A real case
+  info: |-
+    **The Otter.ai lawsuit, August 2025.** A US class action claimed that Otter's Notetaker, an AI assistant that joins Zoom, Google Meet and Teams calls to transcribe them, recorded people who never agreed, because only the host had connected it. It also claimed the recordings were used to train Otter's AI. The case was open when it was reported.
+
+    Source. [NPR. Class action suit claims Otter AI secretly records private work conversations](https://www.npr.org/2025/08/15/g-s1-83087/otter-ai-transcription-class-action-lawsuit).
+  items:
+  - q: Which STRIDE threat fits recording people who did not agree?
+    opts: [Tampering, Information disclosure, Denial of service]
+    a: 1
+    why: Private speech reached a system and uses the speakers never approved.
+  - q: Which control fits an AI meeting assistant?
+    opts: [Join quietly, 'Announce itself, get consent from everyone on the call, and say clearly if recordings train AI', Record only the host]
+    a: 1
+    why: Consent from all participants, and honest notice, address the threat.

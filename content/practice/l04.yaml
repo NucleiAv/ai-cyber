@@ -76,3 +76,17 @@ rounds:
       ```
 
       Mask before the text leaves your system, and before it reaches logs. Patterns miss things, so also keep sensitive data out of what the model can retrieve.
+- title: A real case
+  info: |-
+    **ChatGPT, 20 March 2023.** A bug in an open source Redis client library used by OpenAI let some users see the titles of other users' conversations. For about 1.2 percent of ChatGPT Plus subscribers active in a nine hour window, another user may have seen their name, email, payment address and the last four digits of their card. OpenAI took ChatGPT offline to fix it.
+
+    Source. [OpenAI. March 20 ChatGPT outage, here's what happened](https://openai.com/index/march-20-chatgpt-outage/).
+  items:
+  - q: Where did the leak come from?
+    opts: [A prompt injection, A caching bug that returned one user's data to another, A stolen password]
+    a: 1
+    why: Ordinary infrastructure bugs can leak data in AI apps too.
+  - q: Which control limits this kind of disclosure?
+    opts: [Store everything in one cache key space, 'Tag cached data with the owner and check it before returning, plus test with two users', Turn off HTTPS]
+    a: 1
+    why: Per user checks on cached data stop cross user leaks.

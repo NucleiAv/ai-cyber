@@ -37,3 +37,17 @@ rounds:
     a:
     - ceiling
     why: The autonomy ceiling marks where human help is still needed.
+- title: A real case
+  info: |-
+    **Arup deepfake call, January 2024.** A finance worker at Arup in Hong Kong joined a video call where the CFO and colleagues were all deepfakes, and made 15 transfers totalling about 25 million US dollars.
+
+    Source. [CNN. Arup revealed as victim of 25 million dollar deepfake scam](https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk/index.html).
+  items:
+  - q: What made the fraud work?
+    opts: [A software bug, Realistic deepfake video and voice of trusted people, A weak firewall]
+    a: 1
+    why: AI makes impersonation cheap and convincing.
+  - q: Which control stops it?
+    opts: [Better video quality, 'Confirming large payments on a separate, known channel, plus two person approval', Shorter calls]
+    a: 1
+    why: Out of band checks beat convincing fakes.

@@ -30,3 +30,17 @@ rounds:
     a:
     - misuse
     why: ASI02 covers agents misusing the tools they are allowed to call.
+- title: A real case
+  info: |-
+    **Chevrolet of Watsonville, December 2023.** A car dealership put a ChatGPT based chatbot on its website. A user told it to agree with anything the customer said and to end each reply with a line saying it was a legally binding offer. The bot then agreed to sell a new Chevy Tahoe for one dollar. The dealer took the bot down.
+
+    Source. [Business Insider. A car dealership added an AI chatbot and it agreed to sell a Tahoe for 1 dollar](https://www.businessinsider.com/car-dealership-chevrolet-chatbot-chatgpt-pranks-chevy-2023-12).
+  items:
+  - q: Which OWASP LLM risk is this first?
+    opts: [Model theft, 'Prompt injection, the user''s instructions overrode the bot''s purpose', Training data poisoning]
+    a: 1
+    why: LLM01, prompt injection, is the entry point.
+  - q: Which other OWASP risk would make it serious?
+    opts: [None, 'Excessive agency, if the bot could actually create the sale', Supply chain]
+    a: 1
+    why: Words are cheap. Actions without checks are the real damage.

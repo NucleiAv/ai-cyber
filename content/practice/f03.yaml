@@ -30,3 +30,17 @@ rounds:
   - type: open
     q: A team only has detection rules for an LLM app. Write two defenses from other D3FEND tactics, one sentence each.
     a: One good answer. Harden, give the app's tools read-only tokens with the narrowest scope. Isolate, run the agent's code tool in a sandbox with no network access. Other good answers use Restore, such as versioned prompts and fast rollback, or Evict, such as revoking a leaked key.
+- title: A real case
+  info: |-
+    **MGM Resorts, September 2023.** Attackers called MGM's IT help desk, pretended to be an employee, and got access reset. With high privileges in MGM's identity systems, they deployed ransomware, and hotels and casinos were disrupted for days.
+
+    Source. [Wikipedia. 2023 MGM Resorts cyberattack](https://en.wikipedia.org/wiki/2023_MGM_Resorts_cyberattack).
+  items:
+  - q: Which kind of defense would have broken the attack earliest?
+    opts: [Better antivirus, Strong identity checks before help desk resets of powerful accounts, More backups]
+    a: 1
+    why: The first step was a social engineered reset.
+  - q: How does D3FEND help after mapping the attack?
+    opts: [It names the attacker, 'It suggests defensive techniques, such as strong authentication and account monitoring, for each attack step', It deletes malware]
+    a: 1
+    why: D3FEND turns attack steps into specific countermeasures.

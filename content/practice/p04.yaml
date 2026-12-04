@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **AI slop bug reports to curl, 2025.** Daniel Stenberg, the lead developer of curl, said the project was being flooded with bug reports written by AI that looked convincing but described bugs that did not exist. He said each one wasted volunteer time, and curl began asking reporters to disclose AI use and banning people who sent such reports.
+
+    Source. [Daniel Stenberg. Death by a thousand slops](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/).
+  items:
+  - q: What was wrong with these reports?
+    opts: [They were too short, 'They were plausible text with no real, verified bug behind them', They were in another language]
+    a: 1
+    why: AI can produce confident security claims with nothing behind them.
+  - q: How should an analyst use AI for security findings?
+    opts: [Send whatever the AI writes, Reproduce and verify every finding before reporting it, Report more findings]
+    a: 1
+    why: Verification is the analyst's job, not the model's.

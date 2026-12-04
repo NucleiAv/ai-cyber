@@ -37,3 +37,17 @@ rounds:
     - '`List every technique this rule might relate to.`'
     a: 1
     why: It limits the answer, asks for reasons and flags IDs for checking, because models often cite outdated or wrong IDs.
+- title: A real case
+  info: |-
+    **Colonial Pipeline, May 2021.** Attackers logged in to Colonial Pipeline's network through an old VPN account that had no multi factor authentication, using a password that had leaked. They then deployed ransomware, and Colonial shut down its fuel pipeline for several days.
+
+    Source. [Wikipedia. Colonial Pipeline ransomware attack](https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack).
+  items:
+  - q: Which ATT&CK techniques fit the way in?
+    opts: [Phishing only, Valid Accounts and External Remote Services, Supply chain compromise]
+    a: 1
+    why: They used a real account over a remote access service, T1078 and T1133.
+  - q: Why map an incident to ATT&CK?
+    opts: [To give it a name, To see which techniques were used and check which defenses would detect or stop each one, To blame someone]
+    a: 1
+    why: Mapping turns a story into a checklist of gaps.

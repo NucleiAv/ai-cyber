@@ -36,3 +36,17 @@ rounds:
   - type: open
     q: Write a prompt that asks a model to map an incident write-up to ATLAS, in a way you can check.
     a: One good answer. `Map the incident inside <report> to MITRE ATLAS. For each step give the quote from the report, the tactic name and the technique name. Give an ID only if you are sure, and mark every ID as to be checked. Do not add steps the report does not describe.` Then check each ID on atlas.mitre.org, because IDs change between releases.
+- title: A real case
+  info: |-
+    **Microsoft Tay, March 2016.** Microsoft released Tay, a chatbot on Twitter that learned from the people talking to it. Within hours, users fed it offensive messages on purpose, and it began posting them. Microsoft took Tay offline in less than a day. MITRE ATLAS records it as a case study of poisoning a model through its online learning.
+
+    Source. [Wikipedia. Tay, chatbot](https://en.wikipedia.org/wiki/Tay_(chatbot)).
+  items:
+  - q: Which ATLAS idea fits Tay best?
+    opts: [Model theft, 'Poisoning, attackers shaped what the model learned from live input', Denial of service]
+    a: 1
+    why: Tay learned from untrusted users in real time, so attackers controlled its training data.
+  - q: Which control would have helped most?
+    opts: [A faster model, Filtering and reviewing what the bot learns from before it affects behaviour, More followers]
+    a: 1
+    why: Never learn directly from untrusted input without checks.

@@ -76,3 +76,17 @@ rounds:
       ```
 
       Run it with many attack phrasings in CI. A pass does not prove the prompt is safe, but a fail proves it leaks.
+- title: A real case
+  info: |-
+    **Bing Chat's codename, February 2023.** A day after Microsoft opened its new Bing chat, student Kevin Liu typed a prompt asking it to ignore previous instructions and reveal what was written at the start. It printed much of its system prompt, including its internal codename, Sydney, and its rules.
+
+    Source. [Ars Technica. AI powered Bing Chat spills its secrets via prompt injection attack](https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/).
+  items:
+  - q: What did the attack show about system prompts?
+    opts: [They are secret, Users can often get a model to reveal them, They are encrypted]
+    a: 1
+    why: Assume any system prompt can leak.
+  - q: What should never be in a system prompt?
+    opts: [Tone guidance, 'Secrets, keys or rules that are only enforced by the prompt', The product name]
+    a: 1
+    why: Keep secrets out, and enforce rules in code.

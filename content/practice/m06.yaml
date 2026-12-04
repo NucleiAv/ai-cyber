@@ -50,3 +50,17 @@ rounds:
     - '`Rate this code from 1 to 10.`'
     a: 1
     why: Line numbers, a bug class, a reason and a fix let a reviewer confirm or reject each finding fast.
+- title: A real case
+  info: |-
+    **Asleep at the Keyboard, 2021.** Researchers had GitHub Copilot write code in 89 scenarios chosen to involve common security weaknesses. About 40 percent of the 1,689 programs it produced were vulnerable, such as to SQL injection or memory errors.
+
+    Source. [Pearce and others. Asleep at the keyboard? Assessing the security of GitHub Copilot's code contributions](https://arxiv.org/abs/2108.09293).
+  items:
+  - q: What does this mean for AI written code?
+    opts: [It is always safe, It must be reviewed and tested for security like any other code, Do not use it]
+    a: 1
+    why: AI speeds writing, not checking.
+  - q: Which check fits a team using AI code review?
+    opts: [Trust the AI reviewer alone, 'Static analysis, tests and human review together', Skip review for small changes]
+    a: 1
+    why: Layered checks catch what one reviewer misses.

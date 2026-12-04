@@ -38,3 +38,17 @@ rounds:
   - type: open
     q: Write a prompt that asks a model to explain precision and recall to a manager, with one security example each.
     a: One good answer. `You are a security analyst explaining to a manager who is not technical. Explain precision and recall in under 120 words. Use one email-filter example for each. End with one sentence on which matters more for a fraud alert and why.` A clear audience, a length limit and concrete examples make it work.
+- title: A real case
+  info: |-
+    **Apple's NeuralHash, 2021.** Apple announced a system to detect known child abuse images on iPhones using a perceptual hash called NeuralHash. Within weeks, researchers extracted the model and created collisions, different images that produced the same hash. After wide criticism, Apple paused the plan and later dropped it.
+
+    Source. [Wikipedia. Apple's CSAM detection plan, NeuralHash](https://en.wikipedia.org/wiki/Child_Safety_(Apple)).
+  items:
+  - q: Why were collisions a problem for a detector?
+    opts: [They made it faster, 'Innocent images could be made to match, causing false positives', They saved storage]
+    a: 1
+    why: A detector must be tested against inputs crafted to fool it.
+  - q: What should an evaluation of a detector include?
+    opts: [Only normal examples, 'False positive rates and adversarial tests, not just accuracy on clean data', Only speed]
+    a: 1
+    why: Evaluate how the detector fails, not only how it succeeds.

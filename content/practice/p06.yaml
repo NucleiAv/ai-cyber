@@ -1,0 +1,15 @@
+rounds:
+- title: A real case
+  info: |-
+    **EchoLeak, June 2025.** A crafted email, never opened, could make Microsoft 365 Copilot pull private data into a link that sent it to the attacker. The email was written so that it got past Microsoft's own prompt injection classifiers. Microsoft fixed it on the server side. It was tracked as CVE-2025-32711.
+
+    Source. [NIST NVD. CVE-2025-32711](https://nvd.nist.gov/vuln/detail/CVE-2025-32711).
+  items:
+  - q: What does the classifier bypass teach?
+    opts: [Classifiers always work, 'Prompt level defenses can be evaded, so the design must limit damage too', Use no defenses]
+    a: 1
+    why: Detection helps, but it is not enough alone.
+  - q: Which design change breaks this attack?
+    opts: [A stricter prompt, 'Block links and images to unknown hosts, and keep untrusted email out of tasks that see private data', A bigger model]
+    a: 1
+    why: Remove the exfiltration path and separate untrusted input from private data.

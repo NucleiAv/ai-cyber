@@ -42,3 +42,17 @@ rounds:
     - A higher token budget
     a: 0
     why: Gates in code block out-of-scope targets whatever the model decides. The page text is tool output, treated as data.
+- title: A real case
+  info: |-
+    **XBOW, 2025.** XBOW, an autonomous AI penetration testing system, became the top ranked hacker on HackerOne's US leaderboard in mid 2025 by finding and reporting real vulnerabilities in bug bounty programs. Its makers said every finding was checked before it was submitted.
+
+    Source. [XBOW. The road to top 1, how XBOW did it](https://xbow.com/blog/top-1-how-xbow-did-it).
+  items:
+  - q: What does XBOW's result show?
+    opts: [AI cannot find bugs, Autonomous agents can find real vulnerabilities at scale, Bug bounties are closed]
+    a: 1
+    why: Autonomous testers are now practical.
+  - q: Why must an autonomous tester stay within strict scope?
+    opts: [To save power, 'It acts on real systems, so out of scope actions could break laws or harm services', Scope does not matter]
+    a: 1
+    why: Scope, rate limits and human review keep testing legal and safe.

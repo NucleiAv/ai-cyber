@@ -32,3 +32,17 @@ rounds:
     a:
     - concept
     why: Data drift is inputs changing. Concept drift is meaning changing.
+- title: A real case
+  info: |-
+    **ShadowRay, March 2024.** Oligo Security found attackers exploiting Ray, a popular framework for running AI workloads, through its dashboard API, which by design had no authentication. Thousands of exposed Ray servers were compromised, letting attackers run code, steal credentials and models, and mine cryptocurrency. The issue was tracked as CVE-2023-48022 and was disputed by Ray's maker.
+
+    Source. [Oligo Security. ShadowRay, first known attack campaign targeting AI workloads](https://www.oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild).
+  items:
+  - q: Why were so many Ray clusters exposed?
+    opts: [Ray was slow, Its job API had no authentication and was reachable from the internet, It used old GPUs]
+    a: 1
+    why: ML platforms often assume a trusted network.
+  - q: Which control fits an ML platform?
+    opts: [Expose dashboards for convenience, 'Keep job APIs on private networks, add authentication in front, and keep secrets out of jobs', Run everything as root]
+    a: 1
+    why: Treat ML infrastructure like any production system.
