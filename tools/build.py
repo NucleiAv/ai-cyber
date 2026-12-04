@@ -357,19 +357,19 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261203c">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261204a">
 </head>
 <body data-root="../" data-track="{track}">
 <a class="skip" href="#main">Skip to content</a>
 <header id="top"></header>
 """
 TAIL = """<footer id="foot"></footer>
-<script src="../assets/js/tracks.js?v=20261203c"></script>
-<script src="../assets/js/data.js?v=20261203c"></script>
-<script src="../assets/js/site.js?v=20261203c"></script>
-<script src="../assets/js/codepad.js?v=20261203c"></script>
-<script src="../assets/js/learn.js?v=20261203c"></script>
-<script src="../assets/js/scene.js?v=20261203c"></script>
+<script src="../assets/js/tracks.js?v=20261204a"></script>
+<script src="../assets/js/data.js?v=20261204a"></script>
+<script src="../assets/js/site.js?v=20261204a"></script>
+<script src="../assets/js/codepad.js?v=20261204a"></script>
+<script src="../assets/js/learn.js?v=20261204a"></script>
+<script src="../assets/js/scene.js?v=20261204a"></script>
 </body>
 </html>
 """
@@ -491,7 +491,7 @@ def jt(a, b):
 def desk_body(dk, sid, crumbs, eyebrow, kind, source):
     inner = md(dk.get("situation"))
     for r_i, rnd in enumerate(dk["rounds"]):
-        inner += f'<section class="block round" id="r{r_i + 1}"><h2>{E(rnd["title"])}</h2>{md(rnd.get("info"))}{qset(rnd["items"], f"{sid}-desk-r{r_i + 1}")}</section>'
+        inner += f'<section class="block round" id="r{r_i + 1}">{'<h2 class="case-head">A real case</h2>' if rnd["title"].endswith("A real case") else f'<h2>{E(rnd["title"])}</h2>'}{md(rnd.get("info"))}{qset(rnd["items"], f"{sid}-desk-r{r_i + 1}")}</section>'
     if dk.get("card"):
         inner += section("card", "Field card. Keep this", md(dk["card"]))
     return (crumbs + f'<header class="doc-head"><div class="eyebrow"><span class="tag {kind}"><span class="dot {kind}"></span>{E(eyebrow)}</span><span>{E(dk.get("source", source))}</span></div>'
