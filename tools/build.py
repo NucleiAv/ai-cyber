@@ -108,6 +108,27 @@ def inline(s):
 BOX = {"!plain": ("plain", "In plain words"), "!warn": ("plain warn", "Careful"), "!eli5": ("plain eli5", "Think of it like this"),
        "!key": ("plain", "Key point"), "!fact": ("plain fact", "Fact check")}
 
+
+def formula_html(eq, where, rest):
+    """A formula box. eq uses ^x or ^(...) for powers and _x or _(...) for subscripts."""
+    def mathy(s):
+        s = E(s)
+        s = re.sub(r"\^\(([^)]*)\)", r"<sup>\1</sup>", s)
+        s = re.sub(r"\^([A-Za-z0-9.]+)", r"<sup>\1</sup>", s)
+        s = re.sub(r"_\(([^)]*)\)", r"<sub>\1</sub>", s)
+        s = re.sub(r"(?<=[A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
+        return s
+    eqs = "".join(f'<div class="f-eq">{mathy(x.strip())}</div>' for x in eq.split(" ;; "))
+    def wmath(h):
+        h = re.sub(r"_\(([^)]*)\)", r"<sub>\1</sub>", h)
+        h = re.sub(r"\^\(([^)]*)\)", r"<sup>\1</sup>", h)
+        h = re.sub(r"(?<=\))\^([A-Za-z0-9.]+)", r"<sup>\1</sup>", h)
+        h = re.sub(r"\b([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]+)\b", r"\1<sub>\2</sub>", h)
+        return h
+    w = ("<p class=\"f-where\">where</p><ul>" + "".join(f"<li>{wmath(inline(x))}</li>" for x in where) + "</ul>") if where else ""
+    more = f"<p>{inline(' '.join(rest))}</p>" if rest else ""
+    return f'<div class="plain formula"><span class="k">Formula</span>{eqs}{w}{more}</div>'
+
 def md(text):
     if not text:
         return ""
@@ -116,7 +137,12 @@ def md(text):
         lines = block.strip().split("\n")
         first = lines[0]
         tag = first.split(" ", 1)[0]
-        if tag in BOX:
+        if tag == "!formula":
+            eq = first.split(" ", 1)[1] if " " in first else ""
+            where = [l.strip()[2:] for l in lines[1:] if l.strip().startswith("- ")]
+            rest = [l.strip() for l in lines[1:] if not l.strip().startswith("- ")]
+            out.append(formula_html(eq, where, rest))
+        elif tag in BOX:
             cls, label = BOX[tag]
             body = " ".join([first.split(" ", 1)[1] if " " in first else ""] + lines[1:])
             out.append(f'<div class="{cls}"><span class="k">{label}</span><p>{inline(body)}</p></div>')
@@ -357,19 +383,19 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261205b">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261205c">
 </head>
 <body data-root="../" data-track="{track}">
 <a class="skip" href="#main">Skip to content</a>
 <header id="top"></header>
 """
 TAIL = """<footer id="foot"></footer>
-<script src="../assets/js/tracks.js?v=20261205b"></script>
-<script src="../assets/js/data.js?v=20261205b"></script>
-<script src="../assets/js/site.js?v=20261205b"></script>
-<script src="../assets/js/codepad.js?v=20261205b"></script>
-<script src="../assets/js/learn.js?v=20261205b"></script>
-<script src="../assets/js/scene.js?v=20261205b"></script>
+<script src="../assets/js/tracks.js?v=20261205c"></script>
+<script src="../assets/js/data.js?v=20261205c"></script>
+<script src="../assets/js/site.js?v=20261205c"></script>
+<script src="../assets/js/codepad.js?v=20261205c"></script>
+<script src="../assets/js/learn.js?v=20261205c"></script>
+<script src="../assets/js/scene.js?v=20261205c"></script>
 </body>
 </html>
 """

@@ -53,6 +53,11 @@ how: |
 
   Track **precision**, how many alerts were real, and **recall**, how many real attacks raised an alert. Re-test with red team exercises, because a model that looked great on last year's data can miss this year's attacks.
 
+  !formula precision = TP ÷ (TP + FP) ;; recall = TP ÷ (TP + FN)
+  - TP is alerts that were real attacks
+  - FP is alerts that were not attacks
+  - FN is real attacks that raised no alert
+
 diagrams:
   - type: flow
     title: Prompt injection through a log field

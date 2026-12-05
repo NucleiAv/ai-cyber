@@ -18,6 +18,12 @@ primer: |
 
   Each token maps to an **embedding**, a list of numbers. Training places related tokens near each other. Similarity is usually measured with **cosine similarity**, because the direction of a vector carries the meaning.
 
+  !formula cos(θ) = (A · B) ÷ (‖A‖ × ‖B‖)
+  - A and B are two embedding vectors
+  - A · B is the dot product, multiply matching numbers and add them up
+  - ‖A‖ is the length of A, the square root of the sum of its squared numbers
+  - θ (theta) is the angle between them. 1 means the same direction, 0 means unrelated
+
   ### Step 3. Attention mixes context
 
   Transformer layers let every token look at the tokens before it and decide which ones matter. After many layers, the last position holds a summary used to predict what comes next.
@@ -25,6 +31,14 @@ primer: |
   ### Step 4. Probabilities and sampling
 
   The model gives a probability to every token in its vocabulary. **Temperature** controls the pick. At 0 it takes the most likely token every time. Higher values add randomness. That is why the same prompt can give different answers.
+
+  !formula P(i) = e^(z_i ÷ T) ÷ Σ_j e^(z_j ÷ T)
+  - P(i) is the chance of picking token i
+  - z_i is the model's raw score, the logit, for token i
+  - T is the temperature. A low T sharpens the choice, a high T flattens it
+  - Σ_j adds up over every token j in the vocabulary, so all chances add to 1
+
+  At T = 0 the model simply takes the token with the highest score, because dividing by 0 is not defined.
 
   ### Step 5. Where behavior comes from
 

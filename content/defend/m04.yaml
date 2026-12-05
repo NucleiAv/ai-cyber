@@ -38,6 +38,12 @@ primer: |
   ### Step 5. Measure with your own budget
 
   A vendor's precision and recall mean different things for a team of 3 and a team of 20. Work out how many investigations a day the detector creates, and how many attacks it misses. For detectors with a tunable threshold, compare them at the **false positive rate your team can afford**, not by AUC alone.
+
+  !formula FPR = FP ÷ (FP + TN) ;; false alerts a day = benign events a day × FPR
+  - FPR is the false positive rate, the share of benign events wrongly flagged
+  - FP and TN are false positives and true negatives
+
+  At 1 million benign events a day, an FPR of 0.1 percent still means 1,000 false alerts a day.
 diagrams:
   - type: flow
     title: The triage pipeline from the lecture

@@ -53,7 +53,7 @@ diagrams:
     title: SmoothLLM in one picture
     nodes: [["User prompt", "box"], ["N copies with random character changes", "raised"], ["Run the model N times", "def"], ["Majority vote", "def"], ["Answer or refuse", "box"]]
     edges: ["copy", "", "", ""]
-    caption: Random changes break fragile attack suffixes in most copies, so the vote follows the safe copies. The price is N times the compute.
+    caption: Random changes break fragile attack suffixes in most copies, so the vote follows the safe copies. The price is N times the compute, `cost = N × C`, where C is the cost of one run.
 
 defense_diagrams:
   - type: layers

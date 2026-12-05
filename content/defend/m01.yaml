@@ -35,6 +35,13 @@ primer: |
 
   From these, **precision** = TP ÷ (TP + FP) answers "of what it flagged, how much was real?" **Recall** = TP ÷ (TP + FN) answers "of the real attacks, how many did it catch?" Security data is mostly benign, so plain accuracy flatters bad detectors.
 
+  !formula precision = TP ÷ (TP + FP) ;; recall = TP ÷ (TP + FN) ;; F1 = 2 × precision × recall ÷ (precision + recall) ;; accuracy = (TP + TN) ÷ (TP + TN + FP + FN)
+  - TP is true positives, real attacks it flagged
+  - FP is false positives, benign events it flagged
+  - FN is false negatives, real attacks it missed
+  - TN is true negatives, benign events it let through
+  - F1 is one score that is high only when both precision and recall are high
+
   !fact On a dataset that is 80 percent benign, a detector that says "benign" every time scores 80 percent accuracy and catches nothing. Module 4 uses this exact example with CIC-IDS2017.
 
   ### Step 5. Language models and hallucination

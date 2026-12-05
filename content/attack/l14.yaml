@@ -34,6 +34,13 @@ how: |
 
   Module 11 works the numbers for one leaked API key. The key allows 60 requests per minute, up to 200,000 tokens each, with no spending cap. Input costs 3 dollars per million tokens.
 
+  !formula cost per minute = r × t × p ÷ 10^6 ;; cost per day = cost per minute × 60 × 24
+  - r is requests per minute
+  - t is tokens per request
+  - p is the price per million tokens
+
+  60 × 200,000 × 3 ÷ 1,000,000 = 36 dollars a minute, and 36 × 1,440 = 51,840 dollars a day.
+
   1. 60 requests times 200,000 tokens is 12 million tokens per minute.
   2. 12 million tokens times 3 dollars per million is 36 dollars per minute.
   3. 36 dollars times 60 minutes times 24 hours is **51,840 dollars per day**.
